@@ -5,8 +5,9 @@ This wiki contains information on how to create mods for [Druidstone: The Secret
 TODO
 
 # User guides
+* [Concepts](Concepts)
 * TODO: Creating a level with a lever
 
 # Reference documents
-* [Hooks](Hooks.md)
-* [Functions](Functions.md)
+* [Hooks](Hooks)
+* [Functions](Functions)
