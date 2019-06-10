@@ -6,9 +6,14 @@ This document introduces the concepts you need to understand in order to create 
 
 TODO
 
+## Level lifetime
+
+TODO: intro, battle, outro, victory, victory dance dummies
+TODO: battle phases
+
 # Objects
 
-TODO
+TODO: arch objects, instances
 
 ## Mobs
 
@@ -20,11 +25,15 @@ TODO
 
 # Hooks
 
-Hooks are predefined extension points, where you can bind your custom code. Handlers for some typical hooks can be set from the editor, but some have to be set programmatically using the level hooks, which are handled in the level script file.
+Hooks are predefined extension points, where you can bind your custom code. Handlers for hooks are declared in level scripts.
+
+There can be only one one handler for a specific event; registering a new hook will replace the old one.
+
+TODO add an example of capturing the old hook and calling that from the new hook?
 
 ## Level hooks
 
-When the game starts a mission, the game loads the appropriate level file *foo.level* and the optional level script file *foo.lua*. Once the level is successfully loaded, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with wellknown names:
+When the game starts a mission, the game loads the appropriate level file *foo.level* and the optional level script file *foo.lua*. Once the level is successfully loaded, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with well-known names:
 
 ```
 function on_init_map(map)
@@ -41,7 +50,9 @@ See the [Hooks](Hooks) document for a full list of level hooks.
 
 ## Object hooks
 
-Object hooks are called for each object during the lifetime of the object. To set the hooks from the editor, select the object and see the **Hooks** submenu in **Object** panel. The available values listed in dropdown are populated from the level script, so save the level script with the function before trying to associate it with the object in question.
+Object hooks are called for each object during the lifetime of the object. Handlers for some typical hooks can be set from the editor, but some have to be set programmatically using the level hooks.
+
+To set the hooks from the editor, select the object and see the **Hooks** submenu in **Object** panel. The available values listed in dropdown are populated from the level script, so save the level script and press CTRL+R in the editor to reload the level before trying to associate it with the object in question.
 
 To add a handler for a hook programmatically, the code in the level script typically looks something like this:
 
