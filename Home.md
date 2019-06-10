@@ -6,6 +6,7 @@ TODO
 
 # User guides
 * [Concepts](Concepts)
+* [Editor Keyboad Shortcuts](EditorKeys)
 * TODO: Creating a level with a lever
 
 # Reference documents
