@@ -35,7 +35,6 @@ function on_battle_start(map)
     -- called when the battle is about to start, i.e. just before the heroes get their
     -- chance to act for the first time in the mission.
 end
-
 ```
 
 See the [Hooks](Hooks) document for a full list of level hooks.
@@ -48,8 +47,12 @@ To add a handler for a hook programmatically, the code in the level script typic
 
 ```
 function on_init_map(map)
-    local obj = find_named_obj(map, "boss_dark_knight")
-    register_hook(obj, "")
+    local knight = find_named_obj(map, "my_dark_knight")
+    register_hook(knight, "on_game_loaded", "on_dark_knight_loaded")
+end
+
+function on_dark_knight_loaded(knight)
+    -- called for a dark knight name "my_dark_knight" after a savegame has been loaded
 end
 ```
 
