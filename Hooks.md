@@ -2,9 +2,17 @@
 
 ## Global Hooks
 
-TODO
+Use `register_global_hook(event, func)` to hook into these.
+
+### on_complete_mission(mission_name)
+Called after completing a mission.
+
+### on_enter_world_map(map)
+Called every time the world map is entered, make modifications to the world map here.
 
 ## Level Hooks
+
+To hook into these, define a function in the level script with a matching name and signature.
 
 ### on_init_map(map)
 
@@ -121,4 +129,100 @@ Called when a mob uses an item, can be used to override items in missions. Retur
 
 ## Object Hooks
 
-TODO
+To hook into these, define the handler function in the level script and then either use the editor or call `register_hook(obj, hook_name, handler_func_name)` from a level script hook.
+
+### on_activate_trigger(obj)
+Called when a trigger is activated, e.g. a pressure plate goes down.
+
+### on_deactivate_trigger(obj)
+Called when a trigger is deactivated, e.g a pressure plate goes up.
+
+### on_enter_trigger(mob, trigger)
+Called when a mob enters a trigger.
+
+### on_exit_trigger(mob, trigger)
+Called when a mob exits a trigger.
+
+### on_toggle_lever(mob, obj, activated)
+Called when a lever is used by a mob.
+
+### on_open_chest(mob, chest)
+Called when a chest is opened. Can be used to implement custom chest contents. Return *true* to cancel normal loot.
+
+TODO document how to specify chest content
+
+### on_ai_begin_turn(mob)
+Called before AI activates a mob.
+
+### on_ai_end_turn(mob)
+Called after AI has finished activating a mob.
+
+### on_attack_hit(attacker, target, dmg, dmg_flags)
+Called after resolving a melee/ranged attack. Not called if the target died.
+
+### on_attempt_move_to(mob, obj, dir)
+Called before mob tries to move to a space occupied by an object. The callback may return false to cancel the move.
+
+### on_begin_battle_round(mob, round)
+Called at the start of each battle round for each mob.
+
+### on_click(mob, target, x, y)
+Called when an object is clicked. Return *true* to indicate that the click was intercepted.
+
+### on_damage(mob, damage, damage_type, flags, source)
+Called when a mob suffers damage. Special return values:
+
+| value  | description              |
+|--------|--------------------------|
+| false  | skip rest of damage tile |
+| number | override damage amount   |
+
+### on_post_damage(mob, damage, damage_type, flags, source)
+Called after a mob has suffered damage, source is the mob who caused the damage - may be nil if unknown.
+
+### on_destroy(obj)
+Called when the object is destroyed, before its components are destroyed.
+
+### on_post_destroy(obj, map, x, y)
+Called after the object has been destroyed.
+
+### on_kill_mob(mob)
+Called when a mob is killed, registering this hooks prevents the destruction of the mob. Call kill_mob(mob) to kill the mob for good.
+
+### on_heal(mob, amount)
+Called when mob has been healed. Amount is number of hitpoints or "all".
+
+### on_end_battle_round(mob, round)
+Called at the end of each battle round for each mob.
+
+### on_escape_from_battle(mob)
+Called when a hero escapes the map through the entrance.
+
+### on_game_loaded(obj)
+Called for every map object after loading a savegame.
+
+### on_init(obj)
+Called for every map object after loading a level.
+
+### on_interact(mob, obj, dir)
+Called when a hero interacts with an object.
+
+### on_ripple(mob)
+Called when water is perturbed. Return size, amplitude or nil.
+
+### on_revive(mob)
+Called after a mob has been revived.
+
+### on_tooltip(obj, ctx)
+Called when an object is hovered.
+
+The *ctx* object has methods the hook can use:
+- title(text)
+- bullet_text(text)
+- lore_text(text)
+
+### on_anim_event(obj, event_name)
+Called when an animation event is triggered.
+
+### on_anim_finished(obj, anim_state_name)
+Called when an animation is played to the end.
