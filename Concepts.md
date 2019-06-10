@@ -1,1 +1,56 @@
-TODO Concepts
+# Concepts
+
+This document introduces the concepts you need to understand in order to create mods.
+
+# Missions, levels and maps
+
+TODO
+
+# Objects
+
+TODO
+
+## Mobs
+
+TODO
+
+## Things
+
+TODO
+
+# Hooks
+
+Hooks are predefined extension points, where you can bind your custom code. Handlers for some typical hooks can be set from the editor, but some have to be set programmatically using the level hooks, which are handled in the level script file.
+
+## Level hooks
+
+When the game starts a mission, the game loads the appropriate level file *foo.level* and the optional level script file *foo.lua*. Once the level is successfully loaded, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with wellknown names:
+
+```
+function on_init_map(map)
+    -- called immediately after the level has been loaded and objects have been spawned
+end
+
+function on_battle_start(map)
+    -- called when the battle is about to start, i.e. just before the heroes get their
+    -- chance to act for the first time in the mission.
+end
+
+```
+
+See the [Hooks](Hooks) document for a full list of level hooks.
+
+## Object hooks
+
+Object hooks are called for each object during the lifetime of the object. To set the hooks from the editor, select the object and see the **Hooks** submenu in **Object** panel. The available values listed in dropdown are populated from the level script, so save the level script with the function before trying to associate it with the object in question.
+
+To add a handler for a hook programmatically, the code in the level script typically looks something like this:
+
+```
+function on_init_map(map)
+    local obj = find_named_obj(map, "boss_dark_knight")
+    register_hook(obj, "")
+end
+```
+
+See the [Hooks](Hooks) document for a full list of hooks.
