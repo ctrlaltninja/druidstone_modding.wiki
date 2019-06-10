@@ -8,5 +8,5 @@ TODO
 * TODO: Creating a level with a lever
 
 # Reference documents
-* TODO: Hooks
-* TODO: Functions
+* [Hooks](Hooks.md)
+* [Functions](Functions.md)
