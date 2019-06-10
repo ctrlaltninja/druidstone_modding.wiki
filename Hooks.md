@@ -8,7 +8,8 @@ Use `register_global_hook(event, func)` to hook into these.
 Called after completing a mission.
 
 ### on_enter_world_map(map)
-Called every time the world map is entered, make modifications to the world map here.
+Called every time the world map is entered. Make modifications to the world map here.
+TODO document how
 
 ## Level Hooks
 
