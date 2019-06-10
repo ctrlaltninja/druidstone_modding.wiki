@@ -1,4 +1,4 @@
-This wiki contains information on how to create mods for Druidstone: The Secret of the Menhir Forest.
+This wiki contains information on how to create mods for [Druidstone: The Secret of the Menhir Forest](https://druidstone-game.com/) by Ctrl Alt Ninja Ltd.
 
 # Modding License
 
