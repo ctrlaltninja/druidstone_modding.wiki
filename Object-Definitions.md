@@ -480,7 +480,14 @@ An optional string that defines the short description of the mob, which is shown
 
 TODO lore text
 
-### loot_class
+### loot_class (integer, optional)
+
+An optional integer that defines whether to drop loot or not.
+
+| loot_class    | value
+|--------------:|------
+| 0             | Don't drop loot
+| 1             | Drop loot when killed
 
 ## Platform Component
 
