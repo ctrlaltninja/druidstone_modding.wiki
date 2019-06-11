@@ -499,9 +499,52 @@ TODO
 
 ## Animation Component
 
-### anims
-### anim_random_start_time
-### anim_play_on_init
+### anims (hashmap)
+
+When this property is defined on an object, the animator component is created for it. The anims property defines a mapping between wellknown animation names and the corresponding animation files, as defined in the [file formats doc](File-Formats). Again, the extension is a bit weird for modding purposes; although the file extension must .animation, here the extension needs to be .fbx.
+
+Example:
+```lua
+def_object{
+	name = "my_mod.my_door",
+	model = "my_mod/models/my_door.fbx",
+    anims = { open = "my_mod/anims/my_door_open.fbx" },
+}
+```
+
+Here is a non-exhaustive list of wellknown animation names for different kinds of objects. You can investigate the animations with the editor. First select the object you want to investigate, then expand the *Animator* panel and *States*. You can click individual animation states to play them.
+
+| Object type       | Animation name            | Description |
+|-------------------|---------------------------|-------------|
+| doors             | open                      |
+| portcullis        | open                      |
+| portcullis        | close                     |
+| mobs              | idle                      | Idle animation is played in a loop by default when the object is spawned.
+| mobs              | move1                     | Move loop fragment where the left leg leads
+| mobs              | move2                     | Move loop fragment where the right leg leads
+| mobs              | move                      | When move1 and move2 are not defined, this is used when moving. Intended for defining the entire move loop for moving one square.
+
+### anim_random_start_time (boolean, optional)
+
+Randomize the location in the **idle** animation when the object is spawned. This is to prevent e.g. all trees moving in sync.
+
+### anim_play_on_init (string, optional)
+
+An optional string that defines which animation to play when the object is initialized after spawning. For non-temporary objects you may need to do some housekeeping after a savegame has been loaded in order to prevent the animation from playing.
+
+```lua
+def_object{
+	name = "egg_sack_destroyed",
+	anims = {
+		burst = "data/anims/egg_sack_destroyed_burst.fbx",
+	},
+	anim_play_on_init = "burst",
+    on_game_loaded = function(obj)
+        -- sample the animation @ 100s when a savegame is loaded. This also stops the animator:
+        sample_anim(obj, "burst", 100.0)
+    end,
+}
+```
 
 ## Trail Component
 
