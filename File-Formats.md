@@ -29,11 +29,13 @@ struct Quaternion
 {
     float32 x, y, z, w;
 };
+```
 
 ## Model Files
 
 A model file stores a hierarchy of meshes as follows:
 
+```
 struct ModelFile
 {
     FourCC  magic;           // "MDL1"
