@@ -15,6 +15,27 @@ TODO: battle phases
 
 TODO: arch objects, instances
 
+## x, y and facing
+
+Object's location on the map is determined by its x- and y-coordinates, and it's orientation by its facing:
+
+    local x, y, facing = obj.x, obj.y, obj.facing
+    set_facing(obj, add_dir45(facing, 1))   -- turn the object 45 degrees clockwise
+    set_pos(obj, x + 1, y - 1)              -- move the object one square to "north-east"
+
+The facing can have following values:
+
+| facing    | direction
+|:---------:|:--------:
+| 0         | N
+| 1         | E
+| 2         | S
+| 3         | W
+| 4         | NE
+| 5         | SE
+| 6         | SW
+| 7         | NW
+
 ## Mobs
 
 TODO
