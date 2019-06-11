@@ -89,7 +89,7 @@ Supported flags are:
 | F_BLOCK_HERO			    	| Block heroes.
 | F_BLOCK_ALL					| All of the block flags above.
 | F_BLOCK_CORRUPTION			| Makes the AI avoid the square.
-| F_IGNORE_HEIGHT				| Ignore heigth map when spawning the object.
+| F_IGNORE_HEIGHT				| Ignore heightmap when spawning the object.
 | F_SEEN_BY_RAYS				| Make mouse rays hit the object. Set this on for objects that you can click. E.g. interactive objects, floors for moving etc.
 | F_HIT_BOUNDING_BOX			| Make mouse rays hit the bounding instead of the geometry.
 | F_INTERACTIVE				    | Make object interactive.
@@ -227,7 +227,7 @@ A string that defines a path to the file containing the mesh for the model. The 
 
 When defined, makes the object to have a model component. If left out, the object won't have a model component, but can have other components such as particles or lights.
 
-TODO a link to mesh format when that is available
+The model fileformat is described [here](File-Formats).
 
 ```lua
 def_object{
@@ -312,8 +312,8 @@ An optional boolean that defines whether to create an instance specific copy of 
 
 An optional string that defines how the model should be rendered.
 
-| model_render_mode | 
-|-------------------|------------
+| model_render_mode |           | 
+|-------------------|-----------|
 | nil               | default
 | editor            |
 | heightmap         | The model is bent using the heightmap. Use for ground objects.
@@ -350,7 +350,7 @@ Mandatory flags for the mob.
 | MF_ALLY						| mob is hero's ally and enemy to other mobs
 | MF_TALK						| displays talk icon over creatures head
 | MF_ALT_TALK					| use alternative talk script
-| F_OPPORTUNITY_ATTACKED		| mob has already performed an opportunity attack this turn
+| MF_OPPORTUNITY_ATTACKED		| mob has already performed an opportunity attack this turn
 | MF_NO_MELEE					| mob with this flag won't do melee attacks
 | MF_FLYING				    	| mob flies in the air and can cross certain obstacles such as pits.
 | MF_GUEST_STAR			    	| the mob has joined the party as a temporary guest star: can't open inventory, destroyed on death, etc.

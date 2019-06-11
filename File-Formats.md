@@ -4,7 +4,7 @@ This document describes the custom file formats used by the Shinobi engine.
 
 The basic datatypes shared by model and animation formats are:
 
-```
+```C++
 // A String is a variable length 8-bit string
 struct String
 {
@@ -35,7 +35,7 @@ struct Quaternion
 
 A model file stores a hierarchy of meshes as follows:
 
-```
+```C++
 struct ModelFile
 {
     FourCC  magic;           // "MDL1"
@@ -121,7 +121,7 @@ struct MeshSegment
 
 An animation file adds a single animation to a model.
 
-```
+```C++
 struct AnimationFile
 {
     FourCC  magic;           // "ANIM"
