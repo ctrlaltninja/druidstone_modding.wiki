@@ -548,12 +548,38 @@ def_object{
 
 ## Trail Component
 
-### trail_type
-### trail_max_segments
+TODO
+
+```lua
+def_object{
+	name = "acid_bolt",
+	particle_system = "acid_bolt",
+	particle_auto_destroy = true,
+	trail_type = "swipe",
+	trail_max_segments = 20,
+	trail_offset1 = vec( 0.5, 0.0, 0.0),
+	trail_offset2 = vec(-0.5, 0.0, 0.0),
+	trail_texture = load_texture("data/textures/spell_trail.png", "rgba8_srgb"),
+	trail_color = 0x00ff00ff,
+	trail_intensity = 5.0,
+	projectile_speed = 25.0,
+	projectile_trajectory_height = 0.0,
+	projectile_noise = 0.05,
+	flags = F_TEMPORARY,
+	tags = { "effect" },
+}
+```
+
+### trail_type (string)
+
+Must be `"swipe"` to declare the trail component.
+
+### trail_max_segments (integer)
 ### trail_offset1
 ### trail_offset2
 ### trail_texture
 ### trail_color
+### trail_intensity
 
 ## Projectile Component
 
