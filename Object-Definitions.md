@@ -873,16 +873,59 @@ An optional float that specifies the opacity of the particle system.
 
 ## Sounds
 
-### footstep_sound
-### spawn_sound
+### footstep_sound (string, optional)
+
+An optional string the defines the sound set to be played when the heroes walk on the object.
+
+| footstep_sound    |
+|-------------------|
+| "hard"            |
+| "soft"            |
+
+### spawn_sound (string, optional)
+
+An optional string the defines the name of the sound to be played when the object is spawned.
+
+```lua
+    def_sound("my_mod.my_spawn_sound", "my_mod/sounds/my_spawn_sound.wav", 1.0, 1.0)
+
+    def_object{
+        ...
+        spawn_sound = "my_mod.my_spawn_sound",
+        ...
+    }
+```
 
 ## Doors
 
-### door_type
-### door_open_offset
-### door_open_sound
+If you are creating a door of your own, wiring *on_interact* to *interact_door* may be beneficial. This documentation refers to doors supported by *interact_door*.
+
+### door_type (string)
+
+A mandatory string that defines the details of opening the door.
+
+| door_type             | Description 
+|-----------------------|------------
+| generic               | A normal door. The object must have "open" and "close" animations.
+| fence                 | A fence gate. The object must have "open" and "close" animations. 
+| portcullis            | A portcullis. The object must have "open" and "close" animations. 
+| portcullis_downwards  | A portcullis. The object must have "open" and "close" animations.
+
+### door_open_sound (string, optional)
+
+An optional string the defines the name of the sound to be played when the door is opened.
+
+```lua
+    def_sound("my_mod.door_creak", "my_mod/sounds/door_creak.wav", 1.0, 1.0)
+
+    def_object{
+        ...
+        door_open_sound = "my_mod.door_creak",
+        ...
+    }
+```
 
 ## Callbacks
 
-### dynamic_geometry_func
-### timer
+### dynamic_geometry_func (function, optional)
+### timer (function, optional)
