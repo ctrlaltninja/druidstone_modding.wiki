@@ -749,16 +749,52 @@ An optional float that defines the flickering frequency of the light.
 An optional float that defines the flickering amplitude of the light.
 
 ### light_cast_shadow (boolean, optional)
+
+An optional boolean that defines whether the light casts shadows.
+
 ### light_blur_shadow (boolean, optional)
+
+An optional boolean that defines whether the shadow map is blurred.
+
 ### light_shadow_map_size (integer, optional)
-### light_shadow_distance_fade (boolean, optional)
-### light_robust_shadow_map (boolean, optional)
+
+An optional integer that defines the dimensions of the shadow map for the light.
+
 ### light_sun (boolean, optional)
+
+An optional boolean, which determines whether the light is a sun. Direction of the suns - unless free-transformed - is controlled by the game. Lights declared as suns are accessible from map.suns.
+
 ### light_auto_destroy (boolean, optional)
+
+When set to true, the game will destroy the object in question when the light has faded out. See *light_fade_out*.
+
 ### light_spot_angle (float, optional)
+
+An optional float that defines the spot angle in radians.
+
 ### receive_shadows (boolean, optional)
+
+An optional boolean that determines whether the object receives shadows. Set to false for e.g. skydomes. Defaults to *true*.
+
 ### light_fade_out (float, optional)
+
+An optional boolean that determines the fade out duration in seconds. The fade starts immediately when the object is spawned. Use in conjunction with `light_auto_destroy = true` and `flags = F_TEMPORARY` to create short flash effects.
+
+Mutually exclusive with *light_fade_in*.
+
 ### light_fade_in (float, optional)
+
+An optional boolean that determines the fade in duration in seconds for the light. The fade starts immediately when the object is spawned.
+
+Mutually exclusive with *light_fade_out*.
+
+### light_shadow_distance_fade (boolean, optional)
+
+**Valid for directional lights only**.
+
+### light_robust_shadow_map (boolean, optional)
+
+An optional boolean that determines whether to use "more robust" algorithm for shadow map generation. Defaults to *false*. **Valid for directional lights only**.
 
 ## Particle Component
 
