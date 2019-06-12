@@ -927,5 +927,24 @@ An optional string the defines the name of the sound to be played when the door 
 
 ## Callbacks
 
-### dynamic_geometry_func (function, optional)
-### timer (function, optional)
+### timer (function(obj, time_in_seconds), optional)
+
+Allows you to define a function that gets called on each frame before rendering.
+
+```lua
+def_object{
+    name = "torch_attachment",
+    ...
+    timer = function(obj, time)
+        -- turn the particle system so that points towards positive y-axis
+        shb_look_at_dir(obj.particle_node, 0.0, 1.0, 0.0)
+        shb_rotate_node_about(obj.particle_node, 0, -math.rad(90))
+    end,
+}
+```
+
+### dynamic_geometry_func (function(obj, time_in_seconds), optional)
+
+Allows you to create dynamic geometry. The function will be called on each frame during rendering.
+
+TODO minimal example
