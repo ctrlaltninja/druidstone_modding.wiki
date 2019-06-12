@@ -643,36 +643,122 @@ This property is mandatory when you define an interactive object with *interatio
 | TRIGGER_FLYING    | Trigger the object when a mob flies on it.
 | TRIGGER_DEAD      | Trigger the object even when the mob is dead.
 
-### on_pre_activate
-TODO
+### on_pre_activate (function(obj), optional)
+Called before the object is activated. For pressure plates and such.
 
-### on_pre_deactivate
-TODO
+### on_pre_deactivate (function(obj), optional)
+Called before the object is deactivated. For pressure plates and such.
 
 ## Light Component
 
-### light_type
-### light_position
-### light_rotation
-### light_parent
-### light_color
-### light_color2
-### light_color3
-### light_intensity
-### light_range
-### light_flicker_frequency
-### light_flicker_amplitude
-### light_cast_shadow
-### light_blur_shadow
-### light_shadow_map_size
-### light_shadow_distance_fade
-### light_robust_shadow_map
-### light_sun
-### light_auto_destroy
-### light_spot_angle
-### receive_shadows
-### light_fade_out
-### light_fade_in
+### light_type (string)
+
+Defining this property creates the light component for the object.
+
+| light_type    | Description
+|---------------|------------
+| ambient       |
+| directional   |
+| point         |
+| spot          |
+
+### light_position (vec, optional)
+
+An optional vector that defines an offset for the light from the light's parent node, which is either the object's root node or whatever defined by *light_parent*.
+
+```lua
+def_object{
+    ...
+    light_position = vec(0.0, 2.29, 0.7),
+    ...
+}
+```
+
+### light_rotation (vec, optional)
+
+An optional vector that defines the Euler angles (xyz) in radians for the light.
+
+```lua
+def_object{
+    name = "spellbook",
+    light_type = "spot",
+    light_rotation = vec(math.pi * 0.5, 0.0, 0.0),
+    ...
+}
+```
+
+### light_parent (string, optional)
+
+An optional string that defines the name of the parent node of the light. This lets you attach lights to specific bones on the skeleton.
+
+Use Model->Nodes in editor to look up the names.
+
+```lua
+def_object{
+    ...
+    light_parent = "light_null",
+    ...
+}
+```
+
+### light_color (vec, optional)
+
+An optional vector that defines the color of the light for directional, point and spot lights. For ambient lights, sets the positive zenith color. Defaults to white.
+
+```lua
+def_object{
+    ...
+	light_color = vec(1.0, 0.5, 0.25),
+	...
+}
+```
+
+### light_color2 (vec, optional)
+
+An optional vector that defines the horizon color for ambient lights. Defaults to white.
+
+### light_color3 (vec, optional)
+
+An optional vector that defines the negative zenith color for ambient lights. Defaults to white.
+
+```lua
+def_object{
+    ...
+    light_type = "ambient",
+    light_color  = shb_color_to_vec(0x67A6F6FF),
+    light_color2 = shb_color_to_vec(0x9BCFFFFF),
+    light_color3 = shb_color_to_vec(0x3078C3FF),
+    ...
+}
+```
+
+### light_intensity (float, optional)
+
+An optional float that defines the intensity of a light. Defaults to 1.0.
+
+### light_range (float, optional)
+
+An optional float that defines the range of a light in meters. Defaults to 10.0.
+
+### light_flicker_frequency (float, optional)
+
+An optional float that defines the flickering frequency of the light.
+
+### light_flicker_amplitude (float, optional)
+
+An optional float that defines the flickering amplitude of the light.
+
+### light_cast_shadow (boolean, optional)
+### light_blur_shadow (boolean, optional)
+### light_shadow_map_size (integer, optional)
+### light_shadow_distance_fade (boolean, optional)
+### light_robust_shadow_map (boolean, optional)
+### light_sun (boolean, optional)
+### light_auto_destroy (boolean, optional)
+### light_spot_angle (float, optional)
+### receive_shadows (boolean, optional)
+### light_fade_out (float, optional)
+### light_fade_in (float, optional)
 
 ## Particle Component
 
