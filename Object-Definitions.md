@@ -593,16 +593,61 @@ Must be `"swipe"` to declare the trail component.
 
 ## Interaction
 
-### interaction_type
-### interaction_draw_outline
-### interaction_tick_color
-### on_interact
-### on_game_loaded
-### on_tooltip
-### tooltip_priority
-### trigger_flags
+### interaction_type (string, optional)
+
+An optional string that defines how the object can be interacted with.
+
+You can define this also on the object instances to create instance specific overrides.
+
+| interaction_type  | Description
+|-------------------|------------
+| nil               | 
+| "none"            | Prevent interaction. TODO document how F_INTERACTIVE and this one co-operate.
+| "move_to"         | The object is interacted with by stepping on it: pressure plates, triggers etc. See *trigger_flags* below.
+| "directed"        | The object can be interacted only from one direction. Only supported for objects with `snap_to = "edge"`.
+
+### interaction_draw_outline (boolean, optional)
+
+An optional boolean that lets you turn of the mesh outline when hovering the interactive object. Defaults to *true*.
+
+### interaction_tick_color (integer, optional)
+
+An optional integer that lets you set the color of the mouse "tick" when the object is hovered.
+
+```lua
+    def_object{
+        name = "water_tile",
+        interaction_type = "move_to",
+        interaction_draw_outline = false,
+        interaction_tick_color = 0x0088ffff,
+        on_init = function(obj)
+            if get_cell_flag(obj.map, obj.x, obj.y, CF_WATER) then
+                set_flag(obj, F_INTERACTIVE)
+            end
+        end,
+        ...
+    }
+```
+
+### tooltip_priority (integer, optional)
+
+An optional integer that defines the priority of the tooltip of the interactive object. Smaller priority is shown first. Supported range is [0..2].
+
+### trigger_flags (integer)
+
+This property is mandatory when you define an interactive object with *interation_type* of "move_to".
+
+| trigger_flags     | Description
+|-------------------|------------
+| TRIGGER_WALKING   | Trigger the object when a mob walks on it.
+| TRIGGER_FLYING    | Trigger the object when a mob flies on it.
+| TRIGGER_DEAD      | Trigger the object even when the mob is dead.
+
 ### on_pre_activate
+TODO
+
 ### on_pre_deactivate
+TODO
 
 ## Light Component
 
