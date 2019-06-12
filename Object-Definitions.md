@@ -798,13 +798,78 @@ An optional boolean that determines whether to use "more robust" algorithm for s
 
 ## Particle Component
 
-### particle_system
-### particle_parent
-### particle_position
-### particle_auto_destroy
-### particle_warm_up
-### particle_follow_camera
-### particle_sort_offset
+### particle_system (string)
+
+A string that defines the name of the particle system associated with the object in question. When set, creates the particle system component.
+
+```lua
+def_particles {
+    name = "my_mod.stars",
+    ...
+}
+
+def_object {
+    name = "my_mod.object_that_has_particles",
+    ...
+    particle_system = "my_mod.stars",
+    ...
+}
+```
+
+### particle_parent (string, optional)
+
+An optional string that defines the name of the parent node of the particle system. This lets you attach particle systems to specific bones on the skeleton.
+
+Use Model->Nodes in editor to look up the names.
+
+```lua
+def_object{
+    ...
+    particle_parent = "light_null",
+    ...
+}
+```
+
+### particle_position (vec, optional)
+
+An optional vector that defines an offset for the particle system from the particle system's parent node, which is either the object's root node or whatever defined by *particle_parent*.
+
+```lua
+def_object{
+    ...
+    particle_position = vec(0.0, 2.29, 0.7),
+    ...
+}
+```
+
+### particle_rotation (vec, optional)
+
+### particle_auto_destroy (boolean, optional)
+
+When set to true, the game will destroy the object in question when the particle system is dead:
+
+* opacity of the particle system is 0.0
+* or the particle system has been stopped and the number of particles in the system is 0
+
+### particle_warm_up (float, optional)
+
+An optional float, which defines the number of seconds to warm up the particle system when spawned.
+
+### particle_follow_camera (boolean, optional)
+
+An optional boolean, which defines whether the particle system will follow the camera. Useful for e.g. spawning fog particles.
+
+### particle_sort_offset (float, optional)
+
+An optional float that lets you add an offset to depth in order to tweak the render order of transparent objects.
+
+### particle_unbounded (boolean, optional)
+
+An optional boolean that determines whether the particle system is unbounded or a bounding box is used for culling. Defaults to *false*.
+
+### particle_opacity (float, optional)
+
+An optional float that specifies the opacity of the particle system.
 
 ## Sounds
 
