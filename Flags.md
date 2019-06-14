@@ -34,7 +34,6 @@
 | F_NO_REFLECTION				| Optimization: do not render the object when rendering the reflection plane.
 | F_BLOCK_HAZARD				| The object is hazardous and AI should avoid it if possible. E.g. caltrops.
 
-
 # Mob Flags
 
 | mob_flags                     | description
@@ -69,3 +68,19 @@
 | MF_DAZE_AFTER_SLEEP			| when the creatures wakes up from sleep it's dazed for 1 round
 | MF_CANT_INTERACT		    	| for summoned shidos, prevent them from using interactive objects
 | MF_GUARD_ATTACKED		    	| mob has already performed its guarding attack
+
+# Flags for say_line
+
+| say_line flags            | description
+|---------------------------|------------
+| SAY_LINE_NO_ARROW 	    | do not draw an arrow below or above the dialog
+| SAY_LINE_NO_NAME 		    | do not draw the hero's name
+| SAY_LINE_FLIP_X           | flip the dialog box horizontally
+| SAY_LINE_FLIP_Y			| flip the dialog box vertically
+| SAY_LINE_IMMEDIATE		| say the whole text immediately
+| SAY_LINE_SAMPLE_HEAD	    | samples head position on first frame and keeps the bubble there
+| SAY_LINE_DISABLE_OPT1	    | disable dialogue option 1
+| SAY_LINE_DISABLE_OPT2	    | disable dialogue option 2
+| SAY_LINE_DISABLE_OPT3	    | disable dialogue option 3
+| SAY_LINE_DISABLE_OPT4	    | disable dialogue option 4
+| SAY_LINE_NO_FOCUS		    | don't focus camera

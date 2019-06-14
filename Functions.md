@@ -99,6 +99,9 @@ Functions
 
 ## Manipulation
 ### apply_darkness_to_map(map, animated, switch_music)
+### clear_async_dialogue_boxes(map)
+Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_async).
+
 ### clear_darkness_from_map(map, animated)
 ### reveal_map(map, show)
 ### reveal_room(map, room, show)
@@ -248,7 +251,29 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See mob flags 
 ### set_condition(mob, cond, duration, silent)
 ### set_cooldown(mob, ability_name, cooldown)
 ### say_line(mob, text, flags, responses, color)
+
+Makes the mob say something. See [flags](Flags#Flags-for-say_line).
+
+```lua
+local COLOR_PURPLE = 0xff76ffff
+local aava = require_hero("dryad")
+local sorceress = find_named_obj(map, "sorceress")	
+local function Aava(text) say_line(aava, text) end
+local function Demon(text) say_line(sorceress, text, nil, nil, COLOR_PURPLE) end
+Aava "Hello, Elo Sphaera!"
+Demon "Hello in Purple!"
+
+-- we can also ask for responses:
+local response = say_line(aava, "What is the answer to the ultimate question?", nil, { "40", "41", "42" })
+if response == 3 then
+    Demon "Well done!"
+end
+```
+
 ### say_line_async(mob, text, flags, responses, color)
+
+Makes the mob say something without block the UI. See [clear_async_dialogue_boxes](Functions#clear_async_dialogue_boxes).
+
 ### set_skin(mob, skin)
 ### set_head_tracking_target(mob, target, offset_y)
 
