@@ -100,7 +100,7 @@ Functions
 ## Manipulation
 ### apply_darkness_to_map(map, animated, switch_music)
 ### clear_async_dialogue_boxes(map)
-Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_async).
+Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_asyncmob-text-flags-responses-color).
 
 ### clear_darkness_from_map(map, animated)
 ### reveal_map(map, show)
@@ -271,8 +271,7 @@ end
 ```
 
 ### say_line_async(mob, text, flags, responses, color)
-
-Makes the mob say something without block the UI. See [clear_async_dialogue_boxes](Functions#clear_async_dialogue_boxes).
+Makes the mob say something without block the UI. See [clear_async_dialogue_boxes](Functions#clear_async_dialogue_boxesmap).
 
 ### set_skin(mob, skin)
 ### set_head_tracking_target(mob, target, offset_y)
