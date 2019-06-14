@@ -20,7 +20,6 @@ Functions
 ### register_hook(obj, event, callback, check_validity)
 ### remove_hook(obj, event)
 ### set_bits(value, bits)
-### set_flag(obj, flag)
 ### shuffle_table(t, rng)
 ### table_random(t)
 ### time()
@@ -118,7 +117,10 @@ Functions
 
 # Objects
 ### attach_obj(obj, parent_obj)
+
 ### clear_flag(obj, flag)
+Flips off a flag on the specified object. See object flags from [Flags](Flags).
+
 ### destroy(obj)
 ### detach_object(obj)
 ### drop_obj_from_above(obj)
@@ -129,7 +131,10 @@ Functions
 ### find_obj_at(map, obj_type, x, y)
 ### find_obj_id(map, id)
 ### get_arch_obj(obj_type)
+
 ### get_flag(obj, flag)
+Returns *true* if *obj* has the *flag* set on; otherwise *false*. See object flags from [Flags](Flags).
+
 ### get_obj_scale(obj)
 ### get_world_pos(obj)
 ### get_world_pos_y(obj)
@@ -158,6 +163,10 @@ Functions
 ### obj_world_to_map(obj, world_pos)
 ### set_facing(obj, facing)
 ### set_facing_towards(obj, x, y)
+
+### set_flag(obj, flag)
+Flips on a flag on the specified object. See object flags from [Flags](Flags).
+
 ### set_obj_scale(obj, scale)
 ### set_obj_scale3(obj, x, y, z)
 ### set_pos(obj, x, y, update_transform)
@@ -176,7 +185,10 @@ Functions
 ### add_inventory(inventory, item_name, count, insert_front)
 ### can_act(mob, check_confused)
 ### can_interact(mob, target, target_x, target_y)
+
 ### clear_mob_flag(obj, flag)
+Clears the mob flag specified by *flag* for *mob*. See mob flags from [Flags](Flags).
+
 ### clear_all_conditions(mob)
 ### clear_condition(mob, cond, silent)
 ### get_accessory(mob)
@@ -186,7 +198,10 @@ Functions
 ### get_condition(mob, cond)
 ### get_condition_value(mob, cond)
 ### get_mob(map, x, y)
+
 ### get_mob_flag(obj, flag)
+Returns *true* if *obj* has the *flag* set on; otherwise *false*. See mob flags from [Flags](Flags).
+
 ### get_move_cost_for_mob(mob, x, y)
 ### get_weapon(mob)
 ### healing_effect(mob, sound_name)
@@ -236,7 +251,10 @@ Functions
 ### say_line_async(mob, text, flags, responses, color)
 ### set_skin(mob, skin)
 ### set_head_tracking_target(mob, target, offset_y)
+
 ### set_mob_flag(obj, flag)
+Sets the mob flag specified by *flag* on for *mob*. See mob flags from [Flags](Flags).
+
 ### set_mob_shader_params(mob, saturation)
 ### teleport_mob(mob, x, y, facing)
 ### teleport_to_waypoint(mob, waypoint_name)
@@ -574,7 +592,7 @@ Functions
 ### toggle_music()
 ### wait_fade_music()
 
-# TODO
+# Functions yet to be classified
 ### begin_cinematic(map)
 ### begin_interaction(mob, obj, dir, delta)
 ### card_description(card, mob_opt, strip_line_breaks, focused)

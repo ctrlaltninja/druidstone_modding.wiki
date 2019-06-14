@@ -1,0 +1,71 @@
+# Object Flags
+
+| Flag                          | Description                                                           
+|-------------------------------|-----------------------------------------------------------------------
+| F_ACTIVATED					| Set when an interactive object like "lever" has been activated.       
+| F_LOCKED				    	| Set for locked doors.                                                 
+| F_TEMPORARY					| Do not persist the object instances in savegames, i.e. effects and such.
+| F_FREE_TRANSFORM		    	| Allow object to break free from the grid layout. Blocking flags are ignored for free-transformed objects.
+| F_BLOCK_WALKING				| Block walking.
+| F_BLOCK_FLYING				| Block flying.
+| F_BLOCK_MOVE			    	| Block walking and flying.
+| F_BLOCK_SIGHT				    | Block line of sight.
+| F_BLOCK_AI					| Block AI controlled creatures.
+| F_BLOCK_SUMMON				| Block summoning on the square.
+| F_BLOCK_HERO			    	| Block heroes.
+| F_BLOCK_ALL					| All of the block flags above.
+| F_BLOCK_CORRUPTION			| Makes the AI avoid the square.
+| F_IGNORE_HEIGHT				| Ignore heightmap when spawning the object.
+| F_SEEN_BY_RAYS				| Make mouse rays hit the object. Set this on for objects that you can click. E.g. interactive objects, floors for moving etc.
+| F_HIT_BOUNDING_BOX			| Make mouse rays hit the bounding instead of the geometry.
+| F_INTERACTIVE				    | Make object interactive.
+| F_INTERACT_THROUGH_EDGES	    | The object can be interacted with through edge blockers.
+| F_INTERACT_ACTION			    | Interacting with the object requires an action point (e.g. levers)
+| F_DISABLED					| Disable object. Disabled objects are pretty much ignored for all purposes except rendering.
+| F_HARD_BLOCKER				| Prevent diagonal movement through the square occupied by the object. Does not apply for free-transformed objects.
+| F_PLACE_EDGE_BLOCKER		    | Block the edge of the square occupied by the object. Typically combined with `snap_to = "edge"`.
+| F_PLACE_CORNER_BLOCKER		| Block the corner of the square occupied by the object. Typically combined with `snap_to = "vertex"`.
+| F_HIDE_CLOSEUP				| The object is hidden during close-up camera if it is located between the camera and the heroes.
+| F_SECRET					    | The object is a secret, i.e. no tooltips etc. are shown for it.
+| F_NO_REDIRECT				    | Do not redirect to higher priority (i.e. interactive) objects when picking targets with mouse and ray casting.
+| F_SPAWNER_EXACT_LOCATION	    | Spawner only spawns in it's own square. If the square is blocked, nothing is spawned.
+| F_SPAWNER_SILENT			    | Disable default spawn sounds when spawning.
+| F_NO_SILHOUETTE				| Do not draw mesh outlines for the object when obstructed / hovered / in tactical mode.
+| F_NO_REFLECTION				| Optimization: do not render the object when rendering the reflection plane.
+| F_BLOCK_HAZARD				| The object is hazardous and AI should avoid it if possible. E.g. caltrops.
+
+
+# Mob Flags
+
+| mob_flags                     | description
+|-------------------------------|------------
+| MF_IMMUNE_GOLDSMITH_APRON	    | mob already attacked a hero with goldsmith's apron so don't drop more gold
+| MF_IMMUNE_OPPORTUNITY_ATTACK  | mob is immune to opportunity attacks
+| MF_IMMOVABLE				    | mob is immune to teleporting, pushing, pulling and any other force movement
+| MF_IMMUNE_STEAL				| mob has no money to steal, see use_mug()
+| MF_IMMUNE_MIND_CONTROL		|
+| MF_NEUTRAL					| mob belongs to neutral faction, i.e. it attacks nobody and nobody attacks it
+| MF_ALLY						| mob is hero's ally and enemy to other mobs
+| MF_TALK						| displays talk icon over creatures head
+| MF_ALT_TALK					| use alternative talk script
+| MF_OPPORTUNITY_ATTACKED		| mob has already performed an opportunity attack this turn
+| MF_NO_MELEE					| mob with this flag won't do melee attacks
+| MF_FLYING				    	| mob flies in the air and can cross certain obstacles such as pits.
+| MF_GUEST_STAR			    	| the mob has joined the party as a temporary guest star: can't open inventory, destroyed on death, etc.
+| MF_HIDE_HP					| don't show how many HP the mob has left when hovering over with the mouse
+| MF_REACH					    | mob has reach attack
+| MF_UNDEAD					    | mob is an undead and can be e.g. bashed
+| MF_LEAVE_CORPSE				| leave corpse on ground, instead of disappering on death (requires die animation)
+| MF_NO_REACHABLE_DILATE		| hack for disabling dilation of reachable squares under cell doors
+| MF_ILLITERATE				    | can't use spellbooks
+| MF_EXCLAMATION				| displays an exclamation icon over the mob
+| MF_COUNTERSPELL				| counter offensive spells by casting same spell on original target
+| MF_COUNTER_ATTACK		    	| counters melee attacks by attacking back
+| MF_ABSORB_MAGIC				| for book mimics: damage from spells heal the mob
+| MF_AMPHIBIOUS				    | mob can move freely in water
+| MF_STEALTHY					| covers apply for attacks against a stealthy mob
+| MF_NO_LOOT					| do not drop loot when destroyed
+| MF_IMMUNE_CORRUPTION	    	| the mob can pass through corruption tiles suffering damage
+| MF_DAZE_AFTER_SLEEP			| when the creatures wakes up from sleep it's dazed for 1 round
+| MF_CANT_INTERACT		    	| for summoned shidos, prevent them from using interactive objects
+| MF_GUARD_ATTACKED		    	| mob has already performed its guarding attack
