@@ -122,7 +122,7 @@ Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_
 ### attach_obj(obj, parent_obj)
 
 ### clear_flag(obj, flag)
-Flips off a flag on the specified object. See object flags from [Flags](Flags).
+Flips off a flag on the specified object. See [Object Flags](Flags#object-flags).
 
 ### destroy(obj)
 ### detach_object(obj)
@@ -136,7 +136,7 @@ Flips off a flag on the specified object. See object flags from [Flags](Flags).
 ### get_arch_obj(obj_type)
 
 ### get_flag(obj, flag)
-Returns *true* if *obj* has the *flag* set on; otherwise *false*. See object flags from [Flags](Flags).
+Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Flags](Flags#object-flags).
 
 ### get_obj_scale(obj)
 ### get_world_pos(obj)
@@ -168,7 +168,7 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See object fla
 ### set_facing_towards(obj, x, y)
 
 ### set_flag(obj, flag)
-Flips on a flag on the specified object. See object flags from [Flags](Flags).
+Flips on a flag on the specified object. See [Object Flags](Flags#object-flags).
 
 ### set_obj_scale(obj, scale)
 ### set_obj_scale3(obj, x, y, z)
@@ -190,7 +190,7 @@ Flips on a flag on the specified object. See object flags from [Flags](Flags).
 ### can_interact(mob, target, target_x, target_y)
 
 ### clear_mob_flag(obj, flag)
-Clears the mob flag specified by *flag* for *mob*. See mob flags from [Flags](Flags).
+Clears the mob flag specified by *flag* for *mob*. See [Mob Flags](Flags#mob-flags).
 
 ### clear_all_conditions(mob)
 ### clear_condition(mob, cond, silent)
@@ -203,7 +203,7 @@ Clears the mob flag specified by *flag* for *mob*. See mob flags from [Flags](Fl
 ### get_mob(map, x, y)
 
 ### get_mob_flag(obj, flag)
-Returns *true* if *obj* has the *flag* set on; otherwise *false*. See mob flags from [Flags](Flags).
+Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Mob Flags](Flags#mob-flags).
 
 ### get_move_cost_for_mob(mob, x, y)
 ### get_weapon(mob)
@@ -277,7 +277,7 @@ Makes the mob say something without block the UI. See [clear_async_dialogue_boxe
 ### set_head_tracking_target(mob, target, offset_y)
 
 ### set_mob_flag(obj, flag)
-Sets the mob flag specified by *flag* on for *mob*. See mob flags from [Flags](Flags).
+Sets the mob flag specified by *flag* on for *mob*. See [Mob Flags](Flags#mob-flags).
 
 ### set_mob_shader_params(mob, saturation)
 ### teleport_mob(mob, x, y, facing)
