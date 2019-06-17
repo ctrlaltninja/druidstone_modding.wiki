@@ -37,30 +37,99 @@ Functions
 ### get_floor_height(map, x, y)
 ### get_fog_tile(map, x, y)
 ### get_move_cost(map, x, y)
-### is_move_blocked(map, x, y, size, dir, block_flags, ignore_mob, ignore_x, ignore_y, ignore_flags)
-### is_move_blocked2(mob, dir, block_flags, ignore_flags)
+
+### is_move_blocked(map, x, y, size, dir, block_flags, [ignore_mob], [ignore_x], [ignore_y], [ignore_flags])
+Returns *true*, when an object of size *size*, with block flags *block_flags* can move from map square (x,y) to direction specified by *dir*; otherwise returns *false*.
+
+| param         | description
+|---------------|------------
+| map           |
+| x             | x coordinate of the starting location
+| y             | y coordinate of the starting location
+| size          | size of the moving object in squares (e.g. wood_troll -> 2)
+| dir           | direction of movement. See [facings](Concepts#x-y-and-facing).
+| block_flags   | what flags should be checked
+| ignore_mob    | a mob, which should be ignored while checking. Optional.
+| ignore_x      | a map square, which should be ignored while checking.
+| ignore_y      | a map square, which should be ignored while checking. Optional.
+| ignore_flags  | Ignore stuff when making the check. See [ignore flags](Flags#ignore-flags). Optional.
+
+### is_move_blocked2(mob, dir, [block_flags], [ignore_flags])
+
+Returns *true* when a mob specified by *mob* can move to direction *dir*.
+
 ### is_room_revealed(map, room)
 ### is_valid_cell(map, x, y)
+Returns *true* when the x,y coordinates are valid for the given *map*; otherwise *false*.
+
 ### is_world_map(map)
 ### map_timestamp(map)
+
 ### sample_height(map, world_pos)
-### sample_height_with_radius(map, world_pos, radius)
+Samples the floor height at the given world space coordinates taking heightmaps, platforms and (elevated) floors into account. Returns the height, i.e. the y in world coordinates, if something is found; otherwise 0.0.
+
+### sample_height_with_radius(map, world_pos, [radius])
+Takes 5 samples of the floor height at the given world space coordinates + radius,
+ taking heightmaps, platforms and (elevated) floors into account. Returns the maximum of found heights, i.e. the y in world coordinates, if something is found; otherwise 0.0.
+
 ### set_cell_flag(map, x, y, flag, value)
 ### set_cell_room(map, x, y, room)
 
 ## Directions
+See [facings]() for an interpretation of values.
+
 ### add_dir45(dir, delta)
+Turns *dir* clockwise by *delta* * 45 deg when *delta* > 0.
+
+Turns *dir* counter-clockwise by *delta* * 45 deg when *delta* < 0.
+
+Returns a new direction, normalized to the Druidstone's facing value.
+
 ### dir_towards(dx, dy)
 ### dir_towards2(dx, dy)
+
 ### dxdy(dir)
+Returns dx,dy where
+- dx specifies the x increment towards direction *dir*
+- dy specifies the y increment towards direction *dir*
+
+```lua
+local dx, dy = dxdy(4)  --> dx = 1, dy = -1
+local dx, dy = dxdy(6)  --> dx = -1, dy = 1
+```
+
 ### facing_to_angle(facing)
+Converts specified facing to radians. Does not normalize facing, so keep the value between [0,7].
+
 ### is_cardinal_dir(dir)
+Returns *true* when dir is logically N, E, S or W, i.e. between [0,3]; otherwise *false*.
+
 ### is_diagonal_dir(dir)
+Returns *true* when dir is logically NE, SE, SW or NW, i.e. between [4,7]; otherwise *false*.
+
 ### is_left_turn(dir1, dir2)
 ### is_right_turn(dir1, dir2)
+
 ### octant(dx, dy)
+Converts deltas to a facing as defined by atan2 function.
+
 ### opposing_dir(dir)
+Returns the opposite direction of *dir*.
+
 ### relative_dir(dir1, dir2)
+Returns the relative direction in increments of 45 degrees when turning from dir1 to dir2. The return values are in range [-3,4] and correspond to following turns:
+
+| return value  | |
+|--------------:|----------------
+| -3            | turn 135 degrees counter-clockwise
+| -2            | turn 90 degrees counter-clockwise
+| -1            | turn 45 degrees counter-clockwise
+|  0            | no turn
+|  1            | turn 45 degrees clockwise
+|  2            | turn 90 degrees clockwise
+|  3            | turn 135 degrees clockwise
+|  4            | turn 180 degrees clockwise
+
 ### which_corner(obj1, obj2)
 ### which_side(attacker, target)
 
@@ -170,7 +239,6 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Fl
 ### get_world_rot(obj)
 ### get_world_rot_euler(obj)
 ### get_world_rot_z(obj)
-### is_thing(obj)
 ### is_ticker(obj)
 ### is_timer(obj)
 ### is_trigger(obj)
@@ -360,11 +428,17 @@ Returns *true* when *mob* has cover; otherwise *false*.
 ### is_harmful_condition(cond)
 ### is_immune(mob, cond)
 ### is_massive(mob)
-### is_mob(mob)
 ### is_mob_moving(mob)
 ### is_enemy(mob1, mob2)
 ### is_equippable(mob, card_name)
 ### is_equipped(mob, card_name)
+
+### is_mob(obj)
+Returns *true* if the *obj* is a mob; otherwise *false*. Remember that things are also mobs.
+
+### is_thing(obj)
+Returns *true* if the *obj* is a thing; otherwise *false*.
+
 ### kill_mob(mob, flags, attacker)
 ### knockback_mob(mob, dir, damage_flags)
 ### knockback_mobs(map, x, y, damage_flags)
@@ -373,6 +447,8 @@ Returns *true* when *mob* has cover; otherwise *false*.
 ### mob_affinity(mob, damage_type)
 ### mob_armor(mob)
 ### mob_block_flags(mob)
+Returns the default blocking flags for mob based on the type of the mob. See [block flags](Flags#object-flags).
+
 ### mob_bump(mob, dir)
 ### mob_dir_towards(mob, target_x, target_y)
 Returns a facing number, which specifies a direction from the center of the mob towards the center of the specified map square. Use this when determining which way to turn a mob when attacking. See [facings](Concepts#x-y-and-facing).
@@ -459,6 +535,14 @@ Sets the mob flag specified by *flag* on for *mob*. See [Mob Flags](Flags#mob-fl
 ### activate_hero(mob)
 ### find_able_hero(preferred_hero)
 ### find_hero(name)
+Returns a hero from the current map; or *nil* if the hero is not on the map. See also [require_hero](Functions#require_heroname).
+```lua
+local leonhard = require_hero("hero")
+if leonhard then
+    -- do something with leonhard
+end
+```
+
 ### get_ability_level(hero_name, ability_name)
 ### get_active_hero()
 Gets the hero with the green circle. Might be *nil*.
@@ -475,6 +559,18 @@ Returns *true* when *mob* is in the party; otherwise *false*.
 ### is_hero_unlocked(name)
 ### is_item_usable_by_hero(mob, item_name)
 ### is_known_ability(mob, ability_name)
+
+### require_hero(name)
+For easy cinematics: finds a hero from the current map or spawns it if not found. See also [find_hero](Functions#find_heroname).
+
+```lua
+local leonhard = require_hero("hero")
+local aava = require_hero("dryad")
+local oiko = require_hero("mage")
+local mochizuki = require_hero("ninja")
+local stirling = require_hero("thief")
+```
+
 ### revive_heroes(instant)
 
 ### set_active_hero(mob)
@@ -909,7 +1005,6 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### remove_lightning_bolts(map)
 ### request_end_battle(status, end_flags)
 ### request_unlock_mission(mission_name)
-### require_hero(name)
 ### reset_cooldowns(mob)
 ### reset_damage_previews(map)
 ### reset_fade(color, value, flags)

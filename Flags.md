@@ -69,6 +69,16 @@
 | MF_CANT_INTERACT		    	| for summoned shidos, prevent them from using interactive objects
 | MF_GUARD_ATTACKED		    	| mob has already performed its guarding attack
 
+# Ignore flags
+| ignore flag           | description
+|-----------------------|------------
+| IGNORE_MOBS_GOOD		| Ignore the mobs on the heroes' side.
+| IGNORE_MOBS_EVIL		| Ignore the mobs on the enemies' side.
+| IGNORE_MOBS_NEUTRAL	| Ignore neutral mobs.
+| IGNORE_THINGS			| Ignore things, e.g. chests, exploding barrels, crates etc.
+| IGNORE_MOVE_COSTS		| Ignore costs of moving.
+| IGNORE_MOBS			| Ignore mobs.
+
 # Flags for say_line
 
 | say_line flags            | description
