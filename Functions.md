@@ -411,10 +411,13 @@ Returns a number, which specifies how many movement points the mob receives each
 ### push_mobs_away(map, x, y, visited)
 ### revive_mob(mob, instant)
 ### restore_weapons(mob, duration)
-### set_condition(mob, cond, duration, silent)
-### set_cooldown(mob, ability_name, cooldown)
-### say_line(mob, text, flags, responses, color)
 
+### set_condition(mob, cond, [duration], [silent])
+Make *mob* have condition specified by *cond*. Use *duration* to specify a non-standard duration for the condition; usually *nil*. Set *silent* to *true* to skip audiovisual side-effects related to setting the condition in question. See [conditions](Flags#Conditions).
+
+### set_cooldown(mob, ability_name, cooldown)
+
+### say_line(mob, text, flags, responses, color)
 Makes the mob say something. See [flags](Flags#Flags-for-say_line).
 
 ```lua
@@ -458,17 +461,33 @@ Sets the mob flag specified by *flag* on for *mob*. See [Mob Flags](Flags#mob-fl
 ### find_hero(name)
 ### get_ability_level(hero_name, ability_name)
 ### get_active_hero()
+Gets the hero with the green circle. Might be *nil*.
+
 ### is_active_hero(mob)
+Returns *true* when mob is the active hero; otherwise *false*.
+
 ### is_any_hero_alive()
+Returns *true* when there is a non-petrified hero in the party with positive HP; otherwise *false*. Guest stars, i.e. summoned PCs / NPCs do not count. (Stirling, the Shido...)
+
 ### is_hero(mob)
+Returns *true* when *mob* is in the party; otherwise *false*.
+
 ### is_hero_unlocked(name)
 ### is_item_usable_by_hero(mob, item_name)
 ### is_known_ability(mob, ability_name)
 ### revive_heroes(instant)
+
 ### set_active_hero(mob)
+Make *mob* the active hero. Call only with party members...
+
 ### scabbard_weapons(mob)
+Make *mob* scabbard the weapons with an animation. Works properly only for main player characters. This function blocks until the mob has scabbarded the weapons.
+
 ### scabbard_weapons_async(mob)
+Make *mob* scabbard the weapons with an animation. Works properly only for main player characters. This function exits on the same frame.
+
 ### unscabbard_weapons_async(mob)
+Make *mob* pull out the weapons with an animation. Works properly only for main player characters. This function exits on the same frame.
 
 ## Inventories
 ### dump_inventory(inventory)
@@ -481,6 +500,7 @@ Sets the mob flag specified by *flag* on for *mob*. See [Mob Flags](Flags#mob-fl
 ### spend_inventory(inventory, item_name, count, remove_when_depleted)
 
 # Cards
+### def_card(...)
 ### find_card(card_name)
 ### get_card(card_name)
 ### item_price(card_name)
