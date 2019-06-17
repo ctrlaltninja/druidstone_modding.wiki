@@ -84,3 +84,57 @@
 | SAY_LINE_DISABLE_OPT3	    | disable dialogue option 3
 | SAY_LINE_DISABLE_OPT4	    | disable dialogue option 4
 | SAY_LINE_NO_FOCUS		    | don't focus camera
+
+# Flags for spawn
+
+| spawn flag                    | Description
+|-------------------------------|---------------------------------------------------------
+| SPAWN_DONT_TRIGGER_ON_SPAWN	| don't trigger on_spawn callback when spawning the object
+| SPAWN_DONT_SAMPLE_HEIGHT	    | don't sample heightmap when determining the world space position for the object
+| SPAWN_ATTACHMENT			    | for weapons etc., don't generate id & add object to map
+| SPAWN_SILENT				    | do not play spawn_sound when spawning
+
+# Conditions
+
+TODO the location of this list is a bit awkward; what would be a better home for it?
+
+| Condition id      |
+|-------------------|
+| C_POISON			|
+| C_INVISIBILITY	|
+| C_FREEZE			|
+| C_BURN			|
+| C_CHARGED			|
+| C_PROTECT			|
+| C_PROTECT_FULL	|
+| C_SLEEP			|
+| C_FOCUS			|
+| C_CONFUSED		|
+| C_SLOWED			|
+| C_RALLIED			|
+| C_GUARDING		|
+| C_DODGING			|
+| C_BLEEDING		|
+| C_STUNNED			|
+| C_ENRAGED			|
+| C_PHASED_OUT		|
+| C_GRADUAL_PETRIFY	|
+| C_PETRIFIED		|
+| C_STRENGTHENED	|
+| C_STOPPED			|
+| C_DAZED			|
+| C_WEAKENED		|
+| C_POSSESSED		|
+| C_SHIELDED		|
+| C_REGENERATE		|
+| C_DISEASED		|
+| C_POWER_ATTACK 	|
+| C_CHARMED			|
+| C_COMMANDED		|
+| C_SUFFOCATING		|
+| C_DEFENDED		|
+| C_GUARDED			|
+| C_IMMOBILIZED		|
+| C_DEFENDING		|
+| C_OILED			|
+| C_LEECH_FOREST	|

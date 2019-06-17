@@ -39,3 +39,6 @@ And that's it, have fun modding!
 * [Hooks](Hooks)
 * [Functions](Functions)
 * [File Formats](File-Formats)
+
+# TODO
+* vec and mat operations

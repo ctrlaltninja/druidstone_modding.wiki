@@ -129,11 +129,37 @@ Flips off a flag on the specified object. See [Object Flags](Flags#object-flags)
 ### drop_obj_from_above(obj)
 ### find_arch_obj(obj_type)
 ### find_loot_at(map, x, y, loot_type)
-### find_named_obj(map, name)
+
+### find_named_obj(map, script_name)
+Returns an object with the given script name; *nil* if the object is not found. Use the Object panel in editor to set the script name.
+
 ### find_obj(map, obj_type)
+Returns the first found object of type defined by obj_type; *nil* if no such object is found.
+
+```lua
+local boss = find_obj(map, "skeleton_boss")
+if boss then
+    -- do something with the boss
+end
+```
+
 ### find_obj_at(map, obj_type, x, y)
+Returns the first found object of type defined by obj_type in map coordinates defined *x* and *y*; *nil* if no such object is found.
+
+```lua
+local boss = find_obj(map, "skeleton_boss")
+if boss then
+    -- do something with the boss
+end
+```
+
 ### find_obj_id(map, id)
 ### get_arch_obj(obj_type)
+Returns the architype definition for object of type *obj_type*. Raises an error if the architype cannot be found.
+
+```lua
+local arch = get_arch_obj("skeleton_boss")
+```
 
 ### get_flag(obj, flag)
 Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Flags](Flags#object-flags).
@@ -144,44 +170,146 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Fl
 ### get_world_rot(obj)
 ### get_world_rot_euler(obj)
 ### get_world_rot_z(obj)
-### has_any_condition(mob, ...)
-### has_cover(mob)
-### is_thing(mob)
+### is_thing(obj)
 ### is_ticker(obj)
 ### is_timer(obj)
 ### is_trigger(obj)
 ### lerp_facing(obj, old_facing, new_facing, t)
 ### move_obj(obj, ...)
+Translates an object in world space.
+
+```lua
+move_obj(obj, 0.0, 1.0, 0.0)        -- translate obj 1m along positive Y-axis
+move_obj(obj, vec(0.0, -1.0, 0.0))  -- translate obj 1m along negative Y-axis
+```
+
 ### obj_adjacent(obj1, obj2)
+Returns *true* when objects occupy adjacent cells, i.e. the distance between them is exactly 1 square. Does not take edge blockers into account.
+
 ### obj_behind(obj, target_obj)
 ### obj_bounds(obj)
+Returns x1, y1, x2, y2 where:
+
+- x1: the minimum x coordinate occupied by *obj*
+- y1: the minimum y coordinate occupied by *obj*
+- x2: the maximum x coordinate occupied by *obj*
+- y2: the maximum y coordinate occupied by *obj*
+
+The object coordinates are clamped within map boundaries.
+
+```lua
+local x1, y1, x2, y2 = obj_bounds(obj)
+```
+
 ### obj_bounds2(x, y, w, h, facing)
+Returns x1, y1, x2, y2 where:
+
+- x1: the minimum x coordinate
+- y1: the minimum y coordinate
+- x2: the maximum x coordinate
+- y2: the maximum y coordinate
+
+... of an object with dimensions defined by the parameters.
+
 ### obj_closest_point(obj, x, y)
 ### obj_distance(obj1, obj2)
 ### obj_name(obj)
 ### obj_size(obj)
+Returns the width and the height of the given object:
+```lua
+local troll = find_obj(map, "wood_troll")
+if troll then
+    local w,h = obj_size() --> w = 2, h = 2
+    -- ...
+end
+```
 ### obj_size_rotated(obj)
+Returns the width and the height of the given object in its current facing:
+```lua
+local door_w, door_h = obj_size_rotated(door) --> 1,2 or 2,1 depending on the facing of the door
+```
+
 ### obj_size_rotated2(w, h, facing)
+Returns w and h ordered correctly based on facing.
+
 ### obj_world_pos(obj, x, y, facing)
+Returns a world space vector that defines the position of the object when position to the specified square and facing. 
+
+TODO describe coordinate systems somewhere: square <-> world space
+
 ### obj_world_to_map(obj, world_pos)
+Converts a vector in world space to map square coordinates for *obj*.
+
 ### set_facing(obj, facing)
+Orients an object to specified facing. See [facings](Concepts#x-y-and-facing).
+
 ### set_facing_towards(obj, x, y)
+Orients an object towards a square defined by *x* and *y*. This function prefers diagonals; you may get better results with set_facing + octant.
 
 ### set_flag(obj, flag)
 Flips on a flag on the specified object. See [Object Flags](Flags#object-flags).
 
 ### set_obj_scale(obj, scale)
+Set scaling for an object.
+```lua
+set_obj_scale(obj, 2.0)                 -- uniform scaling
+set_obj_scale(obj, vec(1.0, 2.0, 3.0))  -- non-uniform scaling
+```
+
 ### set_obj_scale3(obj, x, y, z)
+Set non-uniform scaling for an object.
+
 ### set_pos(obj, x, y, update_transform)
+Translate *obj* into map square defined by *x* and *y*. Set update_transform to false to prevent the object's world transform from being updated.
+
 ### set_world_pos(obj, pos)
+Translate *obj* to a position in world space defined by the vector *pos*.
+
+This updates the world transform for the root node of the object; the map square coordinates are left untouched.
+
 ### set_world_pos3(obj, x, y, z)
+Translate *obj* to a position in world space defined by the x, y and z parameters.
+
+This updates the world transform for the root node of the object; the map square coordinates are left untouched.
+
 ### set_world_pos_y(obj, y)
+Translate *obj* to the specified y coordinate in world space.
+
+This updates the world transform for the root node of the object; the map square coordinates are left untouched.
+
 ### set_world_rot(obj, mat)
+Rotate *obj* by *mat*.
+```lua
+set_world_rot(obj, mat.look_at(vec(1.0, 2.0, 3.0)))
+```
+
 ### set_world_rot_euler(obj, x, y, z)
+Rotate *obj* using euler angles given by x-, y-, and z-parameters.
+
 ### shake_obj(obj, intensity, duration)
 ### shatter_forcefield(obj)
-### spawn(obj_type, map, x, y, facing, id, respawn_obj, spawn_flags)
+### spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])
+Spawns an object and returns the new instance.
+
+| param         | Description
+|---------------|------------
+| obj_type      | The name of the object to spawn.
+| map           | The map instance where the object spawned. Optional when x and y are not given.
+| x             | x coordinate of the map square where object's pivot is placed. Optional.
+| y             | y coordniate of the map square where object's pivot is placed. Optional.
+| facing        | The facing of the spawned object. Set to -1 for random orientation. Optional.
+| id            | Set to nil.
+| respawn_obj   | Set to nil.
+| spawn_flags   | See [spawn flags](Flags#Flags-for-spawn).
+
+```lua
+local skelly1 = spawn("skeleton")    -- spawn a skeleton next to the active hero
+local skelly2 = spawn("skeleton", map, some_x, some_y)  -- spawn skeleton on map at some_x, some_y
+```
+
 ### spawn_at_obj(obj_type, obj)
+Spawns and returns an object of type *obj_type* in the square occupied by *obj*.
+
 ### wait_drop_obj(map)
 
 # Mobs
@@ -193,20 +321,36 @@ Flips on a flag on the specified object. See [Object Flags](Flags#object-flags).
 Clears the mob flag specified by *flag* for *mob*. See [Mob Flags](Flags#mob-flags).
 
 ### clear_all_conditions(mob)
-### clear_condition(mob, cond, silent)
+### clear_condition(mob, cond, [silent])
+Clears condition *cond* from *mob*. Set *silent* to *true* to skip audiovisual side-effects related to clearing the condition in question. See [conditions](Flags#Conditions).
+
 ### get_accessory(mob)
 ### get_arch_item(mob, item_name)
 ### get_armor(mob)
 ### get_attack_params(mob, item_name)
 ### get_condition(mob, cond)
+Returns *true* when *mob* has the condition defined by *cond*; otherwise *false*. See [conditions](Flags#Conditions).
+
 ### get_condition_value(mob, cond)
 ### get_mob(map, x, y)
+Returns a mob (or a thing) that occupies map square defined by *x* and *y*; or *nil* when there is no mob in the square.
 
 ### get_mob_flag(obj, flag)
 Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Mob Flags](Flags#mob-flags).
 
 ### get_move_cost_for_mob(mob, x, y)
 ### get_weapon(mob)
+### has_any_condition(mob, ...)
+Returns *true* when mob has any of the listed conditions; otherwise *false*. See [conditions](Flags#Conditions).
+
+```lua
+if not has_any_condition(mob, C_FREEZE, C_STOPPED, C_PETRIFIED) then
+    -- do something
+end
+```
+### has_cover(mob)
+Returns *true* when *mob* has cover; otherwise *false*.
+
 ### healing_effect(mob, sound_name)
 ### heal_mob(mob, amount, play_healing_effect)
 ### hide_weapons(mob)
@@ -231,11 +375,30 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Mob Flags
 ### mob_block_flags(mob)
 ### mob_bump(mob, dir)
 ### mob_dir_towards(mob, target_x, target_y)
+Returns a facing number, which specifies a direction from the center of the mob towards the center of the specified map square. Use this when determining which way to turn a mob when attacking. See [facings](Concepts#x-y-and-facing).
+
 ### mob_faction(mob)
-### mob_range(mob, item_name)
-### mob_reach(mob, item_name)
+Returns a number, which specifies whether the mob is an ally of the heroes, a neutral or an enemy of the heroes.
+
+| return value  | description
+|--------------:|------------
+| -1            | the mob is an enemy
+| 0             | the mob is neutral
+| 1             | the mob is an ally
+
+### mob_range(mob, [item_name])
+Returns a number, which specifies the attack range of the *mob*, optionally wielding an item.
+
+### mob_reach(mob, [item_name])
+Returns a number, which specifies the reach of the *mob*, optionally wielding an item. Reach applies to melee attacks.
+
 ### mob_size(mob)
+Returns a number, which specifies the width/height of the mobs footprint.
+**Only symmetric mobs are supported by the game!**
+
 ### mob_speed(mob)
+Returns a number, which specifies how many movement points the mob receives each round.
+
 ### mob_surrenders(mob)
 ### mob_turn_params(mob, facing, turn_around_dir, force_turn_anims)
 ### mob_xp(mob)
