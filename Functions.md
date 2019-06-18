@@ -386,9 +386,21 @@ Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_
 Flips off a flag on the specified object. See [Object Flags](Flags#object-flags).
 
 ### destroy(obj)
+Destroys an object from the map.
+
 ### detach_object(obj)
 ### drop_obj_from_above(obj)
+
 ### find_arch_obj(obj_type)
+Returns the architype definition for object of type *obj_type* if found; otherwise *nil*.
+```lua
+local arch_name = "skeleton_bosss"      -- yeah, well, this example aint the best
+local arch = find_arch_obj(arch_name)
+if arch then
+    -- do something
+end
+```
+
 ### find_loot_at(map, x, y, loot_type)
 
 ### find_named_obj(map, script_name)
@@ -396,7 +408,6 @@ Returns an object with the given script name; *nil* if the object is not found. 
 
 ### find_obj(map, obj_type)
 Returns the first found object of type defined by obj_type; *nil* if no such object is found.
-
 ```lua
 local boss = find_obj(map, "skeleton_boss")
 if boss then
@@ -406,7 +417,6 @@ end
 
 ### find_obj_at(map, obj_type, x, y)
 Returns the first found object of type defined by obj_type in map coordinates defined *x* and *y*; *nil* if no such object is found.
-
 ```lua
 local boss = find_obj(map, "skeleton_boss")
 if boss then
@@ -417,7 +427,6 @@ end
 ### find_obj_id(map, id)
 ### get_arch_obj(obj_type)
 Returns the architype definition for object of type *obj_type*. Raises an error if the architype cannot be found.
-
 ```lua
 local arch = get_arch_obj("skeleton_boss")
 ```
@@ -426,10 +435,23 @@ local arch = get_arch_obj("skeleton_boss")
 Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Flags](Flags#object-flags).
 
 ### get_obj_scale(obj)
+Returns a vector that describes the scaling factor of the object.
+
 ### get_world_pos(obj)
+Returns a vector that describes the position of the object in world space.
+
 ### get_world_pos_y(obj)
+Returns a number that describes the height of the object, i.e. the Y axis coordinate in world space.
+
 ### get_world_rot(obj)
+Returns the rotation matrix for the object.
+
 ### get_world_rot_euler(obj)
+Extracts euler angles from the object's rotation matrix.
+```lua
+local rot_x, rot_y, rot_z = get_world_rot_euler(obj)
+```
+
 ### get_world_rot_z(obj)
 ### is_ticker(obj)
 ### is_timer(obj)
@@ -437,7 +459,6 @@ Returns *true* if *obj* has the *flag* set on; otherwise *false*. See [Object Fl
 ### lerp_facing(obj, old_facing, new_facing, t)
 ### move_obj(obj, ...)
 Translates an object in world space.
-
 ```lua
 move_obj(obj, 0.0, 1.0, 0.0)        -- translate obj 1m along positive Y-axis
 move_obj(obj, vec(0.0, -1.0, 0.0))  -- translate obj 1m along negative Y-axis
@@ -472,7 +493,11 @@ Returns x1, y1, x2, y2 where:
 ... of an object with dimensions defined by the parameters.
 
 ### obj_closest_point(obj, x, y)
+Returns the point from obj footprint that is closest to x,y.
+
 ### obj_distance(obj1, obj2)
+Returns the manhattan distance between *obj1* and *obj2*.
+
 ### obj_name(obj)
 ### obj_size(obj)
 Returns the width and the height of the given object:
@@ -574,13 +599,22 @@ Spawns and returns an object of type *obj_type* in the square occupied by *obj*.
 
 # Mobs
 ### add_inventory(inventory, item_name, count, insert_front)
-### can_act(mob, check_confused)
+### can_act(mob, [check_confused])
+Returns *true* when the mob can act:
+* is on the map, i.e. has not been destroyed
+* has positive HP
+* is not sleeping, petrified, frozen or stopped
+* is not disabled
+* is not confused: you can disable this with the optional parameter
+
 ### can_interact(mob, target, target_x, target_y)
 
 ### clear_mob_flag(obj, flag)
 Clears the mob flag specified by *flag* for *mob*. See [Mob Flags](Flags#mob-flags).
 
 ### clear_all_conditions(mob)
+Clears all conditions from *mob*.
+
 ### clear_condition(mob, cond, [silent])
 Clears condition *cond* from *mob*. Set *silent* to *true* to skip audiovisual side-effects related to clearing the condition in question. See [conditions](Flags#Conditions).
 
@@ -670,10 +704,60 @@ Returns a number, which specifies how many movement points the mob receives each
 ### mob_surrenders(mob)
 ### mob_turn_params(mob, facing, turn_around_dir, force_turn_anims)
 ### mob_xp(mob)
-### move_to(mob, x, y, movement_mode, ignore_allies, offset)
-### move_to_async(mob, x, y, movement_mode, ignore_allies, offset)
-### move_to_waypoint(mob, waypoint_name, movement_mode, ignore_allies, offset)
+### move_to(mob, x, y, [movement_mode], [ignore_allies], [offset])
+Make *mob* walk to map square specified by *x* and *y*. Use in cinematics only.
+
+| parameter         | description       |
+|-------------------|-------------------|
+| mob               |
+| x                 |
+| y                 |
+| movement_mode     | "walk" or nil
+| ignore_allies     | When *true*, allies are ignore while finding a path to given map square
+| offset            | an optional vector offset to move to a location that is not on the map grid
+
+### move_to_async(mob, x, y, [movement_mode], [ignore_allies], [offset])
+Prepare a plan for *mob* move to specified coordinates. Use in cinematics only. wait_pending_moves(map) does the actual moving part. This is useful for moving multiple mobs concurrently.
+
+| parameter         | description       |
+|-------------------|-------------------|
+| mob               |
+| x                 |
+| y                 |
+| movement_mode     | "walk" or nil
+| ignore_allies     | When *true*, allies are ignore while finding a path to given map square
+| offset            | an optional vector offset to move to a location that is not on the map grid
+
+```lua
+for i,hero in ipairs(party) do
+    move_to_async(hero, hero.x, hero.y - 3, "walk", true)
+end
+wait_pending_moves(map)
+```
+
+### move_to_waypoint(mob, waypoint_name, [movement_mode], [ignore_allies], [offset])
+Make *mob* move immediately to the same square as an object with script name *waypoint_name*. Use in cinematics only. This function blocks until the mob has moved.
+
+| parameter         | description       |
+|-------------------|-------------------|
+| mob               |
+| waypoint_name     | the script name of the marker object. Prefer `dummy_object` objects.
+| movement_mode     | "walk" or nil
+| ignore_allies     | When *true*, allies are ignore while finding a path to given map square
+| offset            | an optional vector offset to move to a location that is not on the map grid
+
 ### move_to_waypoint_async(mob, waypoint_name, movement_mode, ignore_allies, delay_in_seconds, offset)
+Prepare a plan for *mob* to move to the same square as an object with script name *waypoint_name*. Use in cinematics only. wait_pending_moves(map) does the actual moving part. This is useful for moving multiple mobs concurrently.
+
+| parameter         | description       |
+|-------------------|-------------------|
+| mob               |
+| waypoint_name     | the script name of the marker object. Prefer `dummy_object` objects.
+| movement_mode     | "walk" or nil
+| ignore_allies     | When *true*, allies are ignore while finding a path to given map square
+| delay_in_seconds  | time to wait before the *mob* starts walking
+| offset            | an optional vector offset to move to a location that is not on the map grid
+
 ### push_mob(mob, dir, flags)
 ### push_mob_async(mob, dir, flags, time_multiplier)
 ### push_mobs_away(map, x, y, visited)
