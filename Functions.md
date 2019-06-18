@@ -2,17 +2,47 @@ Functions
 
 # General Utilities
 ### bool2str(value)
+
 ### check_bits(value, bits)
+Returns *true* when *value* has any of the bits defined by *bits* set to 1; otherwise *false*.
+
+```lua
+assert(check_bits(3, 2))
+```
+
 ### clear_bits(value, bits)
+Returns *value* with all bits defined by *bits* set to 0.
+
+```lua
+assert(clear_bits(3, 2) == 1)
+```
+
 ### delay(ms)
+Blocks for *ms* milliseconds while keeping the game loop running.
+
 ### delay_call(f, ...)
+
 ### delay_frames(frames)
+Blocks for a duration defined by *frames* while keeping the game loop running. The function blocks does not actually count frames, but instead how long the frames would be shown at 60 FPS.
+
 ### delta_time()
+Gets a number that specifies in seconds how much the time was advanced in the beginning of the frame. May differ from the wall clock due to the time multiplier. See [get_time_multiplier](Functions#get_time_multiplier).
+
 ### distance(x1, y1, x2, y2)
+Returns the manhattan distance between two map squares defined by the parameters. Does not take any kind of map blockers into account.
+
 ### distance_along_axis(x1, y1, x2, y2, dir)
+Returns the signed distance between two map squares along given direction.
+
 ### distance_point_rectangle(x, y, rx, ry, rw, rh)
+Returns the shortest distance between a point and a rectangle.
+
 ### distance_rectangle_rectangle(x1, y1, w1, h1, x2, y2, w2, h2)
+Returns the shortest distance between two rectangles.
+
 ### get_time_multiplier()
+Returns the current time multiplier, which is usually 1. When the work for a new frame is started by the game, the current time returned by [time()](Functions#time) is advanced by the wall clock difference from last frame multiplied by the time multiplier.
+
 ### iff(cond, a, b)
 ### handle_text_substitutions(text)
 ### hex32str(x)
@@ -20,11 +50,39 @@ Functions
 ### register_hook(obj, event, callback, check_validity)
 ### remove_hook(obj, event)
 ### set_bits(value, bits)
+Returns *value* with bits defined by *bits* set to 1.
+```lua
+assert(set_bits(4, 7) == 7)
+```
+
+### set_time_multiplier(time_mult)
+Sets the current time multiplier, which is usually 1. When the work for a new frame is started by the game, the current time returned by [time()](Functions#time) is advanced by the wall clock difference from last frame multiplied by the time multiplier.
+
 ### shuffle_table(t, rng)
+
 ### table_random(t)
+Returns an item from a random index of the **array**-like *t*. Returns nil for map-like tables.
+
 ### time()
+Returns the number of seconds elapsed since the game was started in game time. When the work for a new frame is started by the game, the time is advanced by the wall clock difference from last frame multiplied by the time multiplier.
+
 ### ui_name(what)
+Converts various game objects into a string that you can show on the user interface.
+
 ### unpack_xy(i, width)
+Extracts x- and y-coordinates from a "packed" number:
+
+```lua
+local packed_coordinate = (mob.y * map.width) + mob.x
+
+-- use the packed coordinate e.g. as a hash map key:
+locations[packed_coordinate] = true
+-- ...
+for xy in pairs(locations) do
+    local x, y = unpack_xy(xy, map.width)
+    -- do something
+end
+```
 
 # Map Utilities
 ### get_cell_flag(map, x, y, flag)
@@ -38,6 +96,18 @@ Functions
 ### get_fog_tile(map, x, y)
 ### get_move_cost(map, x, y)
 
+### is_blocked(map, x, y, block_flags, [ignore_mobs], [ignore_obj])
+Returns *true* when the map coordinates given by *x* and *y* are blocked when considering *block_flags*; otherwise *false*.
+
+| param         | description
+|---------------|------------
+| map           |
+| x             | x coordinate of the map square to check
+| y             | y coordinate of the map square to check
+| block_flags   | what flags should be checked. See [object flags](Flags#object-flags]).
+| ignore_mobs   | when set to true, mobs are ignored during the check. Defaults to *false*.
+| ignore_obj    | when set, the object will be ignored from the check.
+
 ### is_move_blocked(map, x, y, size, dir, block_flags, [ignore_mob], [ignore_x], [ignore_y], [ignore_flags])
 Returns *true*, when an object of size *size*, with block flags *block_flags* can move from map square (x,y) to direction specified by *dir*; otherwise returns *false*.
 
@@ -48,14 +118,13 @@ Returns *true*, when an object of size *size*, with block flags *block_flags* ca
 | y             | y coordinate of the starting location
 | size          | size of the moving object in squares (e.g. wood_troll -> 2)
 | dir           | direction of movement. See [facings](Concepts#x-y-and-facing).
-| block_flags   | what flags should be checked
+| block_flags   | what flags should be checked. See [object flags](Flags#object-flags]).
 | ignore_mob    | a mob, which should be ignored while checking. Optional.
 | ignore_x      | a map square, which should be ignored while checking.
 | ignore_y      | a map square, which should be ignored while checking. Optional.
 | ignore_flags  | Ignore stuff when making the check. See [ignore flags](Flags#ignore-flags). Optional.
 
 ### is_move_blocked2(mob, dir, [block_flags], [ignore_flags])
-
 Returns *true* when a mob specified by *mob* can move to direction *dir*.
 
 ### is_room_revealed(map, room)
@@ -969,7 +1038,6 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### interact_monolith(mob, monolith, dir)
 ### interact_spellbook(mob, spellbook, dir)
 ### interact_with_obj(mob, obj, target_x, target_y)
-### is_blocked(map, x, y, flags, ignore_mobs, ignore_obj)
 ### is_bonus_objective_completed(mission_name, objective_id)
 ### is_door_open(obj)
 ### is_main_campaign_mission(mission_name)
@@ -1018,7 +1086,6 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### set_stroke_shader(font, stroke_size)
 ### set_ticker_delta(obj, delta)
 ### set_ticker_value(obj, value)
-### set_time_multiplier(time_mult)
 ### set_timer_value(obj, value)
 ### set_tooltip_text(text)
 ### set_trail_color(obj, color)
