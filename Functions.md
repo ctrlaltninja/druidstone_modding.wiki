@@ -272,11 +272,30 @@ end
 ### aoe_single_cell(map, x, y)
 
 ## Spawners and Reinforcements
-### activate_spawner_group(map, group, delay_value, on_spawn, flags, camera_height)
+### activate_spawner_group(map, spawn_group_index, [delay_value], [on_spawn], [flags], [camera_height])
+Activates a group of `spawner` objects immediately.
+
+| parameter         | description       |
+|-------------------|-------------------|
+| map               |
+| spawn_group_index | the index of the spawner group to activate. Set from the editor using the Spawner panel.
+| delay_value       | delay in ms between activating individual spawners within the group. Defaults to 0.
+| on_spawn          | called for each activated spawner: function(mob, spawner). Optional.
+| flags             | see [spawner flags](Flags#spawner-flags)
+| camera_height     | sets the camera to the specified height in meters - good values are between 15-30.
+
 ### add_reinforcements(map, round, spawn_group_index)
+Make the game activate a spawner group defined by *spawn_group_index* on round *round*.
+
 ### clear_reinforcements(map)
+Clears all scheduled reinforcements from the map.
+
 ### get_time_to_next_reinforcement(map)
+Returns a number, which indicates how many rounds further is the next scheduled reinforcement. Returns *nil* when there are no reinforcements coming.
+
 ### is_spawner(obj)
+Returns *true* when *obj* is a spawner.
+
 ### spawnfx_darkness(mob, silent)
 ### spawnfx_dire_wolf(mob, silent)
 ### spawnfx_dissolve(mob, silent)

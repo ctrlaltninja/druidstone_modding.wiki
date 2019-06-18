@@ -104,6 +104,15 @@
 | SPAWN_ATTACHMENT			    | for weapons etc., don't generate id & add object to map
 | SPAWN_SILENT				    | do not play spawn_sound when spawning
 
+# Spawner flags
+| spawner flag                  | Description
+|-------------------------------|-----------------------
+| SPAWNER_FOCUS_CAMERA		    | The camera is focused to each spawner in the spawn group.
+| SPAWNER_DESTROY_SELF		    | The spawner self-destructs after spawning.
+| SPAWNER_NO_DELAY			    | Don't delay after spawning.
+| SPAWNER_NO_EFFECTS		    | Don't use spawn effects.
+| SPAWNER_NO_WAIT_SPAWNFX	    | Don't block for the duration of the spawn FX.
+
 # Conditions
 
 TODO the location of this list is a bit awkward; what would be a better home for it?
