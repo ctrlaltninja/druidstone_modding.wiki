@@ -21,6 +21,14 @@ assert(clear_bits(3, 2) == 1)
 Blocks for *ms* milliseconds while keeping the game loop running.
 
 ### delay_call(f, ...)
+Provide a lambda to be executed later. E.g. counter-attacks are delayed until the previous action has been completed.
+```lua
+function counter_attack(target, attacker)
+    -- ...
+end
+
+delay_call(counter_attack, target, attacker)
+```
 
 ### delay_frames(frames)
 Blocks for a duration defined by *frames* while keeping the game loop running. The function blocks does not actually count frames, but instead how long the frames would be shown at 60 FPS.
@@ -44,11 +52,56 @@ Returns the shortest distance between two rectangles.
 Returns the current time multiplier, which is usually 1. When the work for a new frame is started by the game, the current time returned by [time()](Functions#time) is advanced by the wall clock difference from last frame multiplied by the time multiplier.
 
 ### iff(cond, a, b)
+Returns *a* if *cond* is *true*; otherwise *b*.
+
 ### handle_text_substitutions(text)
 ### hex32str(x)
 ### random_range(range)
-### register_hook(obj, event, callback, check_validity)
+
+### register_hook(obj, event, callback, [check_validity])
+Registers a hook programmatically.
+
+| param             | description
+|-------------------|-------------
+| obj               |
+| event             | the name of the hook
+| callback          | the name of the callback as defined in the level script
+| check_validity    | When set to *true*, shows a warning if there is no such callback in the level script. Defaults to *true*.
+
+```lua
+-- A partial example from the Arken Temple
+nuala_escaped = false
+nuala_killed = false
+
+function on_init_map(map)
+    local nuala = find_obj(map, "nuala")
+	register_hook(nuala, "on_post_damage", "on_nuala_damaged")
+end
+
+function on_escape_from_battle(mob)
+	if mob.arch.name == "nuala" then nuala_escaped = true end
+end
+
+function on_nuala_damaged(mob, damage, damage_type)
+    -- called after nuala has been damaged; check if nuala is dead
+    if mob.hp == 0 and not nuala_escaped then
+        -- delay the call to flip the bit after the game is ready for action
+        delay_call(function() nuala_killed = true end)
+    end
+end
+
+function on_draw_objectives(map, ctx)
+	local status
+	if nuala_escaped then status = true end
+	if nuala_killed then status = false end
+    ctx.objective("protect_nuala", "Protect Nuala", status)
+    -- ...
+end
+```
+
 ### remove_hook(obj, event)
+Removes a hook from an event programmatically.
+
 ### set_bits(value, bits)
 Returns *value* with bits defined by *bits* set to 1.
 ```lua
