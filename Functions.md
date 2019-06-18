@@ -155,7 +155,10 @@ Turns *dir* counter-clockwise by *delta* * 45 deg when *delta* < 0.
 Returns a new direction, normalized to the Druidstone's facing value.
 
 ### dir_towards(dx, dy)
+Converts dx, dy to a cardinal (NSEW) direction [0-3].
+
 ### dir_towards2(dx, dy)
+Converts dx, dy to a direction [0-7].
 
 ### dxdy(dir)
 Returns dx,dy where
@@ -204,12 +207,60 @@ Returns the relative direction in increments of 45 degrees when turning from dir
 
 ## Cell Iterators
 ### all_map_objs(map)
-### adjacent_cells(map, x, y, num_neighbours)
+Iterates through all map objects.
+```lua
+for index,obj in all_map_objs(map) do
+    -- do something with the object
+end
+```
+
+### adjacent_cells(map, x, y, [num_neighbours])
+Iterates through all adjacent cells of a map square defined by *x* and *y*. num_neighbours must be 4 or 8 (default).
+```lua
+for dir, x, y in adjacent_cells(map, x, y) do
+    -- do something
+end
+```
+
 ### adjacent_cells_for_mob(mob)
+Iterates through all adjacent cells of a mob.
+```lua
+for packed_coord, x, y in adjacent_cells_for_mob(mob) do
+    -- do something
+end
+```
+
 ### map_cells(map)
+Iterates through all map cells.
+```lua
+for x, y in map_cells(map) do
+    -- do something
+end
+```
+
 ### map_mobs(map)
+Iterates through all mobs on the map.
+```lua
+for index, mob in map_mobs(map) do
+    -- do something with the mob
+end
+```
+
 ### map_objs_at(map, x, y)
+Iterates through all objects in the map square specified by *x* and *y*.
+```lua
+for index, obj in map_objs_at(map, x, y) do
+    -- do something
+end
+```
+
 ### random_map_cells(map)
+Iterates through all map cells in random order.
+```lua
+for x, y in random_map_cells(map) do
+    -- do something
+end
+```
 
 ## AoE Iterators
 ### aoe_blast_cells(map, x, y)
