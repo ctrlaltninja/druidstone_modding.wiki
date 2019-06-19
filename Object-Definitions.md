@@ -90,6 +90,9 @@ def_object{
 }
 ```
 
+### destroy_after_battle (boolean, optional)
+An optional boolean that specifies whether to destroy the object when the battle ends. This is used to clear certain objects away before victory cams, outro etc.
+
 ### tags (string array, optional)
 An array of strings that defines the Asset Browser categories for the object.
 
@@ -561,6 +564,11 @@ Called before the object is activated. For pressure plates and such.
 
 ### on_pre_deactivate (function(obj), optional)
 Called before the object is deactivated. For pressure plates and such.
+
+### loot_item_type
+An optional string that defines the loot item type in question. This used for preventing multiple loot drops of the same kind in the same square. E.g. a single square may contain gold and a heart, but not a heart + action point.
+
+At the time of writing, the game uses values "floor" for gold and "orb" for action points and hearts.
 
 ## Light Component
 

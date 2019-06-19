@@ -139,6 +139,41 @@ Set through option.flags2 parameter of *choose_target* and *choose_multiple_targ
 | TARGET2_DONT_PLACE_MARKER     | don't add map marker to selected square
 | TARGET2_DISABLE_BUTTON        | disable "Attack" button in the use item dialog
 
+# Damage Flags
+| damage flag           | description                   |
+|-----------------------|-------------------------------|
+| DF_CRITICAL           | Not in use.
+| DF_DELAY_DEATH        | don't kill mobs immediately, instead add killed mobs into queue for mass kill effects
+| DF_TIMESTAMP          | check mob timestamp (filters duplicates when AoEs target large mobs)
+| DF_NO_LOOT            | no loot given if the target dies (e.g. AI destroys forest willows)
+| DF_NO_DAMAGE_SOUND    | don't play an object specific sound when hit
+| DF_NO_HIT_ANIM        | do not play hit anims for the target
+| DF_NO_DIE_ANIM        | do not play damage anims for the target
+| DF_NO_DAMAGE_TEXT     | do not show damage text
+| DF_NO_HIT_EFFECT      |
+| DF_NO_DEATH_EFFECT    |
+| DF_RANGED             | attack type 'ranged' (bow, throwing knives, etc.), attack type is 'melee' if DF_RANGED or DF_MAGIC is not set
+| DF_MAGIC              | attack type 'magic' (fire, ice, etc.)
+| DF_PIERCE_ARMOR       | damage pierces through armor and protect spell (but not full protect!)
+| DF_INFLICT_ALWAYS     | inflict condition even if the attack did not deal any damage (for centipede poison attack)
+| DF_NO_DELAY_MELEE     | don't delay in melee_attack()
+| DF_KNOCKBACK          | knockback the target after hit
+| DF_LAVA               | damage comes from falling into lava pit
+| DF_NO_SPAWN_ON_DEATH  | do not spawn corpses etc.
+| DF_SWEEP              | attack mobs on the left and right side of the target
+| DF_EXTRA_POISON_DAMAGE| target suffers 1 extra damage if it's poisoned (for venom edge)
+
+# Damage Types
+| damage type           |
+|-----------------------|
+| DT_PHYSICAL           |
+| DT_FIRE               |
+| DT_LIGHTNING          |
+| DT_COLD               |
+| DT_ACID               |
+| DT_WATER              |
+| DT_CURE               |
+
 # Ignore Flags
 | ignore flag           | description
 |-----------------------|------------

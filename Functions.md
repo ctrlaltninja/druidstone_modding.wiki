@@ -365,17 +365,28 @@ Clears async dialogue boxes introduced with [say_line_async](Functions#say_line_
 
 ### clear_darkness_from_map(map, animated)
 ### reveal_map(map, show)
-### reveal_room(map, room, show)
+### reveal_room(map, room_number, show)
 ### kill_delayed(map)
 
 ## Map Markers
+### add_map_marker(map, x, y, [marker_type])
+Adds a map marker at *x*,*y* and returns it. *marker_type* must be either "default" or "attack".
+
 ### fade_movement_marker(mob)
 ### get_map_marker(map, x, y)
+Gets a map marker at *x*, *y*; or *nil* if there is no map marker.
+
 ### hide_active_hero_marker(map)
 ### hide_movement_marker(mob)
 ### remove_map_marker(map, marker)
+Removes a map marker returned by add_map_marker.
+
 ### remove_map_marker_at(map, x, y)
+Removes a map marker from map square *x*,*y*.
+
 ### remove_map_markers(map)
+Removes all map markers from the map.
+
 ### show_active_hero_marker(mob)
 ### show_movement_marker(mob, x, y)
 
@@ -402,6 +413,9 @@ end
 ```
 
 ### find_loot_at(map, x, y, loot_type)
+Finds loot object of type *loot_type* from map square given by *x* and *y*. Returns *nil* if nothing is found.
+
+Loot types are declared in object definitions using [loot_item_type](Object-Definitions#loot_item_type).
 
 ### find_named_obj(map, script_name)
 Returns an object with the given script name; *nil* if the object is not found. Use the Object panel in editor to set the script name.
@@ -622,6 +636,23 @@ Clears condition *cond* from *mob*. Set *silent* to *true* to skip audiovisual s
 ### get_arch_item(mob, item_name)
 ### get_armor(mob)
 ### get_attack_params(mob, item_name)
+Returns attack params for *mob* using an item.
+
+| key               | type                          | description
+|-------------------|-------------------------------|-------------------------------------
+| damage            | number                        | how much damage to deal if the attack hits, can be number or range.
+| damage_type       | number                        | elemental damage type, see [damage types](Flags#damage-types).
+| damage_flags      | number                        | see [damage flags](Flags#damage-flags).
+| accuracy          | number                        | accuracy of the attack in range 0-100.
+| pierce            | number                        | how many points of armor the attack ignores.
+| inflict           | number                        | condition to inflict on hit. See [conditions](Flags#conditions).
+| inflict_chance    | number                        | percentile chance to inflict the condition (default 100).
+| inflict_crit      | number                        | condition to inflict on critical hit. See [conditions](Flags#conditions).
+| leech             | number                        | how many points the attacker heals on hit.
+| leech_kill        | number                        | how many points the attacker heals on kill.
+| timestamp         | number                        | timestamp used to prevent hitting large creatures more than once.
+| on_attack_hit     | function(attacker, target)    | called when attack hits.
+
 ### get_condition(mob, cond)
 Returns *true* when *mob* has the condition defined by *cond*; otherwise *false*. See [conditions](Flags#Conditions).
 
@@ -949,8 +980,28 @@ end
 
 ### compute_damage(mob, damage, damage_flags, damage_type, pierce)
 ### confirm_use_item(mob, item_name, button_text, is_cell_affected, max_affected_range, color, disable_use_button, frame_callback)
-### damage_tile(map, x, y, dir, dmg, flags, damage_type, pierce, timestamp, attacker)
+
+### damage_tile(map, x, y, [dir], [dmg], [damage_flags], [damage_type], [pierce], [timestamp], [attacker])
+Inflicts damage to a map square defined by *x* and *y*. Returns *true*, *dmg* when damage was dealt.
+
+| parameter             | description
+|-----------------------|------------
+| map                   |
+| x                     |
+| y                     |
+| dir                   | the direction where the damage came from; use -1 for random direction. Defaults to -1.
+| dmg                   | how many points of damage. Defaults to 1.
+| damage_flags          | see [damage flags](Flags#damage-flags). Defauls to none.
+| damage_type           | see [damage types](Flags#damage-types). Defaults to DT_PHYSICAL.
+| pierce                | how many points of armor to pierce. Optional.
+| timestamp             | specify a timestamp to prevent AoE attacks from damaging the same large mob multiple times. Optional. See map_timestamp().
+| attacker              | the mob that committed the attack. Optional.
+
 ### execute_attack(map, attacker, target_x, target_y, attack_params)
+Executes an attack by mob *attacker* at map square defined by *x* and *y* using an attack defined by *attack_params*. Returns *true* when the attack took place.
+
+See [get_attack_params()](Functions#get_attack_paramsmob-item_name).
+
 ### explosion(map, x, y, radius, dmg, damage_flags, attacker, height)
 ### get_attack_type(attack_params)
 ### is_ranged_weapon(weapon_name)
