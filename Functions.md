@@ -75,11 +75,11 @@ nuala_killed = false
 
 function on_init_map(map)
     local nuala = find_obj(map, "nuala")
-	register_hook(nuala, "on_post_damage", "on_nuala_damaged")
+    register_hook(nuala, "on_post_damage", "on_nuala_damaged")
 end
 
 function on_escape_from_battle(mob)
-	if mob.arch.name == "nuala" then nuala_escaped = true end
+    if mob.arch.name == "nuala" then nuala_escaped = true end
 end
 
 function on_nuala_damaged(mob, damage, damage_type)
@@ -91,9 +91,9 @@ function on_nuala_damaged(mob, damage, damage_type)
 end
 
 function on_draw_objectives(map, ctx)
-	local status
-	if nuala_escaped then status = true end
-	if nuala_killed then status = false end
+    local status
+    if nuala_escaped then status = true end
+    if nuala_killed then status = false end
     ctx.objective("protect_nuala", "Protect Nuala", status)
     -- ...
 end
@@ -775,7 +775,7 @@ Makes the mob say something. See [flags](Flags#Flags-for-say_line).
 ```lua
 local COLOR_PURPLE = 0xff76ffff
 local aava = require_hero("dryad")
-local sorceress = find_named_obj(map, "sorceress")	
+local sorceress = find_named_obj(map, "sorceress")  
 local function Aava(text) say_line(aava, text) end
 local function Demon(text) say_line(sorceress, text, nil, nil, COLOR_PURPLE) end
 Aava "Hello, Elo Sphaera!"

@@ -140,12 +140,12 @@ Defines the pattern the object creates when updating the fog of war. It can be e
 
 | fog_tile              | Description           
 |-----------------------|------------
-| FOG_DOOR_NS		    | North or south facing door
-| FOG_DOOR_EW		    | East or west facing door
+| FOG_DOOR_NS           | North or south facing door
+| FOG_DOOR_EW           | East or west facing door
 | FOG_SECRET_DOOR_NS    | North or south facing secret door
 | FOG_SECRET_DOOR_EW    | East or west facing secret door
-| FOG_SOFT		        | Trees, rocks etc.
-| FOG_WALL		        | Hard objects such as walls covering the whole square.
+| FOG_SOFT              | Trees, rocks etc.
+| FOG_WALL              | Hard objects such as walls covering the whole square.
 
 ```lua
 def_object{
@@ -359,44 +359,44 @@ def_object{
 
 | immunities            |
 |-----------------------|
-|IMMUNE_POISON		    |
-|IMMUNE_INVISIBILITY	|
-|IMMUNE_FREEZE		    |
-|IMMUNE_BURN			|
-|IMMUNE_CHARGED		    |
-|IMMUNE_PROTECT		    |
-|IMMUNE_PROTECT_FULL	|
-|IMMUNE_SLEEP		    |
-|IMMUNE_FOCUS		    |
-|IMMUNE_CONFUSED		|
-|IMMUNE_SLOWED		    |
-|IMMUNE_RALLIED		    |
-|IMMUNE_GUARDING		|
-|IMMUNE_DODGING		    |
-|IMMUNE_BLEEDING		|
-|IMMUNE_STUNNED		    |
-|IMMUNE_ENRAGED		    |
-|IMMUNE_PHASED_OUT	    |
-|IMMUNE_PETRIFY		    |
-|IMMUNE_STRENGTHENED	|
-|IMMUNE_STOPPED		    |
-|IMMUNE_DAZED		    |
-|IMMUNE_WEAKENED		|
-|IMMUNE_POSSESSED	    |
-|IMMUNE_SHIELDED		|
-|IMMUNE_REGENERATE	    |
-|IMMUNE_DISEASED		|
-|IMMUNE_POWER_ATTACK	|
-|IMMUNE_CHARMED		    |
-|IMMUNE_COMMANDED	    |
-|IMMUNE_SUFFOCATING	    |
-|IMMUNE_DEFENDED		|
-|IMMUNE_GUARDED		    |
-|IMMUNE_IMMOBILIZED	    |
-|IMMUNE_DEFENDING	    |
-|IMMUNE_OILED		    |
-|IMMUNE_LEECH_FOREST	|
-|IMMUNE_ALL			    |
+|IMMUNE_POISON          |
+|IMMUNE_INVISIBILITY    |
+|IMMUNE_FREEZE          |
+|IMMUNE_BURN            |
+|IMMUNE_CHARGED         |
+|IMMUNE_PROTECT         |
+|IMMUNE_PROTECT_FULL    |
+|IMMUNE_SLEEP           |
+|IMMUNE_FOCUS           |
+|IMMUNE_CONFUSED        |
+|IMMUNE_SLOWED          |
+|IMMUNE_RALLIED         |
+|IMMUNE_GUARDING        |
+|IMMUNE_DODGING         |
+|IMMUNE_BLEEDING        |
+|IMMUNE_STUNNED         |
+|IMMUNE_ENRAGED         |
+|IMMUNE_PHASED_OUT      |
+|IMMUNE_PETRIFY         |
+|IMMUNE_STRENGTHENED    |
+|IMMUNE_STOPPED         |
+|IMMUNE_DAZED           |
+|IMMUNE_WEAKENED        |
+|IMMUNE_POSSESSED       |
+|IMMUNE_SHIELDED        |
+|IMMUNE_REGENERATE      |
+|IMMUNE_DISEASED        |
+|IMMUNE_POWER_ATTACK    |
+|IMMUNE_CHARMED         |
+|IMMUNE_COMMANDED       |
+|IMMUNE_SUFFOCATING     |
+|IMMUNE_DEFENDED        |
+|IMMUNE_GUARDED         |
+|IMMUNE_IMMOBILIZED     |
+|IMMUNE_DEFENDING       |
+|IMMUNE_OILED           |
+|IMMUNE_LEECH_FOREST    |
+|IMMUNE_ALL             |
 
 ### mob_thing (boolean, optional)
 An optional boolean that determines whether the mob is a thing or just a mob. All things are mobs, but not all mobs are things.
@@ -452,8 +452,8 @@ When this property is defined on an object, the animator component is created fo
 Example:
 ```lua
 def_object{
-	name = "my_mod.my_door",
-	model = "my_mod/models/my_door.fbx",
+    name = "my_mod.my_door",
+    model = "my_mod/models/my_door.fbx",
     anims = { open = "my_mod/anims/my_door_open.fbx" },
 }
 ```
@@ -480,11 +480,11 @@ An optional string that defines which animation to play when the object is initi
 
 ```lua
 def_object{
-	name = "egg_sack_destroyed",
-	anims = {
-		burst = "data/anims/egg_sack_destroyed_burst.fbx",
-	},
-	anim_play_on_init = "burst",
+    name = "egg_sack_destroyed",
+    anims = {
+        burst = "data/anims/egg_sack_destroyed_burst.fbx",
+    },
+    anim_play_on_init = "burst",
     on_game_loaded = function(obj)
         -- sample the animation @ 100s when a savegame is loaded. This also stops the animator:
         sample_anim(obj, "burst", 100.0)
@@ -498,21 +498,21 @@ TODO
 
 ```lua
 def_object{
-	name = "acid_bolt",
-	particle_system = "acid_bolt",
-	particle_auto_destroy = true,
-	trail_type = "swipe",
-	trail_max_segments = 20,
-	trail_offset1 = vec( 0.5, 0.0, 0.0),
-	trail_offset2 = vec(-0.5, 0.0, 0.0),
-	trail_texture = load_texture("data/textures/spell_trail.png", "rgba8_srgb"),
-	trail_color = 0x00ff00ff,
-	trail_intensity = 5.0,
-	projectile_speed = 25.0,
-	projectile_trajectory_height = 0.0,
-	projectile_noise = 0.05,
-	flags = F_TEMPORARY,
-	tags = { "effect" },
+    name = "acid_bolt",
+    particle_system = "acid_bolt",
+    particle_auto_destroy = true,
+    trail_type = "swipe",
+    trail_max_segments = 20,
+    trail_offset1 = vec( 0.5, 0.0, 0.0),
+    trail_offset2 = vec(-0.5, 0.0, 0.0),
+    trail_texture = load_texture("data/textures/spell_trail.png", "rgba8_srgb"),
+    trail_color = 0x00ff00ff,
+    trail_intensity = 5.0,
+    projectile_speed = 25.0,
+    projectile_trajectory_height = 0.0,
+    projectile_noise = 0.05,
+    flags = F_TEMPORARY,
+    tags = { "effect" },
 }
 ```
 
@@ -654,8 +654,8 @@ An optional vector that defines the color of the light for directional, point an
 ```lua
 def_object{
     ...
-	light_color = vec(1.0, 0.5, 0.25),
-	...
+    light_color = vec(1.0, 0.5, 0.25),
+    ...
 }
 ```
 

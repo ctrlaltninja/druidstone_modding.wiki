@@ -47,11 +47,11 @@ struct ModelFile
 struct Node
 {
     String  name;
-    Vec3	position;
-    Vec3	rotX;
-    Vec3	rotY;
-    Vec3	rotZ;
-    Vec3	scale;
+    Vec3    position;
+    Vec3    rotX;
+    Vec3    rotY;
+    Vec3    rotZ;
+    Vec3    scale;
     uint32  parent;        // index of the parent node or 0xffffffff if no parent
     uint32  type;          // 0xffffffff = no entity data, 0 = MeshEntity follows
     (MeshEntity)           // not present if type is 0xffffffff
@@ -67,11 +67,11 @@ struct MeshEntity
 
 struct Bone
 {
-    uint32	boneNodeIndex;    // index of the node used to deform the object
-    Vec3	rotX;		      // transform from model space to bone space
-    Vec3	rotY;
-    Vec3	rotZ;
-    Vec3	position;
+    uint32  boneNodeIndex;    // index of the node used to deform the object
+    Vec3    rotX;             // transform from model space to bone space
+    Vec3    rotY;
+    Vec3    rotZ;
+    Vec3    position;
 };
 
 struct MeshData
@@ -101,7 +101,7 @@ VERTEX_ARRAY_BONE_WEIGHT = 14
 
 struct VertexArray
 {
-	// dataType, dim and stride should be 0 if the vertex array is unused
+    // dataType, dim and stride should be 0 if the vertex array is unused
     uint32 dataType;   // 0 = byte, 1 = int16, 2 = int32, 3 = float32
     uint32 dim;        // dimensions of the data type (2-4)
     uint32 stride;     // byte offset from vertex to vertex

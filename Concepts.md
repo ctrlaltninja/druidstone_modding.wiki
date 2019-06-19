@@ -18,11 +18,11 @@ Maps are built from objects. Objects come in two main flavors: objects and movin
 Objects are defined with def_object function. This defines the dungeon_pillar object that you see in all dungeons:
 ```lua
 def_object{
-	name = "dungeon_pillar",
-	model = "data/models/dungeon_pillar_01.fbx",
-	flags = F_IGNORE_HEIGHT + F_PLACE_CORNER_BLOCKER,
-	tags = { "dungeon", "arken" },
-	snap_to = "vertex",
+    name = "dungeon_pillar",
+    model = "data/models/dungeon_pillar_01.fbx",
+    flags = F_IGNORE_HEIGHT + F_PLACE_CORNER_BLOCKER,
+    tags = { "dungeon", "arken" },
+    snap_to = "vertex",
 }
 ```
 This defines only the **architype** of the object; this makes the object visible in the editor's Asset Browser, and then you use the editor tools to create **instances** of the object. Architype provides the default properties for the object, but many of the properties can be modified for each instance separately.

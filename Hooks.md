@@ -1,7 +1,6 @@
 # Hooks
 
 ## Global Hooks
-
 Use `register_global_hook(event, func)` to hook into these.
 
 ### on_complete_mission(mission_name)
@@ -12,15 +11,12 @@ Called every time the world map is entered. Make modifications to the world map 
 TODO document how
 
 ## Level Hooks
-
 To hook into these, define a function in the level script with a matching name and signature.
 
 ### on_init_map(map)
-
 Called after the map has been loaded, but before the battle starts.
 
 ### on_draw_objectives(map, ctx)
-
 To set objectives and rewards for your mission, you can call the methods defined on the *ctx* object.
 
 Most methods have a rewards parameter, which is just a plain string, where each character gives a specific reward:
