@@ -1,6 +1,5 @@
 # Object Flags
-
-| Flag                          | Description                                                           
+| object flag                   | description                                                           
 |-------------------------------|-----------------------------------------------------------------------
 | F_ACTIVATED                   | Set when an interactive object like "lever" has been activated.       
 | F_LOCKED                      | Set for locked doors.                                                 
@@ -35,8 +34,7 @@
 | F_BLOCK_HAZARD                | The object is hazardous and AI should avoid it if possible. E.g. caltrops.
 
 # Mob Flags
-
-| mob_flags                     | description
+| mob flag                      | description
 |-------------------------------|------------
 | MF_IMMUNE_GOLDSMITH_APRON     | mob already attacked a hero with goldsmith's apron so don't drop more gold
 | MF_IMMUNE_OPPORTUNITY_ATTACK  | mob is immune to opportunity attacks
@@ -69,7 +67,7 @@
 | MF_CANT_INTERACT              | for summoned shidos, prevent them from using interactive objects
 | MF_GUARD_ATTACKED             | mob has already performed its guarding attack
 
-# Item flags
+# Item Flags
 | item flag             | description
 |-----------------------|------------
 | IF_CONSUMABLE         | spend the item from inventory when it is used
@@ -98,7 +96,50 @@
 | IF_NINJA_ARMOR        |
 | IF_CAP_BITS           | IF_LIGHT_WEAPON + IF_HEAVY_WEAPON + IF_BOW + IF_STAFF + IF_MAGE_ARMOR + IF_NINJA_ARMOR
 
-# Ignore flags
+# Target Flags
+| target flag                   | description                   |
+|-------------------------------|-------------------------------|
+| TARGET_MOB                    | target square must contain a mob
+| TARGET_THING                  | target can be a thing such as a forest willow
+| TARGET_LOS_FROM_MOB           | target must be in line of sight
+| TARGET_LOS_FROM_ORIGIN        | there must be a line of sight between target and origin (optional params of choose_target)
+| TARGET_UNBLOCKED              | target square must not contain any blocking objects (regardless of the subject)
+| TARGET_UNBLOCKED_FOR_MOVE     | target square must not contain objects that block the subject from moving to the square either by walking or flying
+| TARGET_UNBLOCKED_FOR_FLYING   | target square must not contain objects that block flying
+| TARGET_UNBLOCKED_FOR_SUMMON   | target square must not contain objects that prevent summoning (e.g. exits)
+| TARGET_IGNORE_MOBS            | ignore mobs for line of fire (TARGET_LOS_FROM_MOB) and blocked (TARGET_UNBLOCKED) checks
+| TARGET_PATH                   | requires a walkable path from origin to target
+| TARGET_PATH_IGNORE_ENEMIES    | do not take enemies into account when checking for walkable path from origin to target
+| TARGET_IGNORE_MOVE_COSTS      | shifting, ignore move costs
+| TARGET_MIN_DIST_1             | requires that target is at least one square away from origin
+| TARGET_MIN_DIST_2             | requires that target is at least two squares away from origin
+| TARGET_COLOR_MOVE             | use movement color scheme
+| TARGET_KNOCKED_OUT            | allow targeting knocked out heroes
+| TARGET_MELEE                  | the target cell needs to be targettable by a melee attack
+| TARGET_TRAJECTORY             | draw trajectory line when targetting
+| TARGET_DRAW                   | target must be an object that can be targeted with draw
+| TARGET_OPPORTUNITY_ATTACKS    | visualize opportunity attacks, works only with TARGET_PATH
+| TARGET_SELF                   | allow targetting self
+| TARGET_NO_DIALOG              | don't show the dialog with item description
+| TARGET_NO_STACKING            | don't allow targetting squares with map markers
+| TARGET_MOVABLE                | the target must be movable, ie. must not have MF_IMMOVABLE
+| TARGET_AOE_IGNORE_ALLIES      | don't target allies with aoe
+| TARGET_SEPARATE               | for choose_multiple_targets(), don't allow targeting the same mob more than once
+| TARGET_PULL                   | show pull visualization
+| TARGET_NO_CACHING             | don't cache affected cells but call iterator each frame
+| TARGET_IGNORE_LAST_MOVE_COST  | ignore move cost for the last step of the path
+| TARGET_IGNORE_PHASED_OUT      | allow targeting phased out mobs
+| TARGET_ALWAYS_DRAW_AOE        | always draw affected area if when the target is invalid (for chain lightning)
+
+# Even More Target Flags
+Set through option.flags2 parameter of *choose_target* and *choose_multiple_targets*.
+| target flag 2                 | description                                   |
+|-------------------------------|-----------------------------------------------|
+| TARGET2_NO_MULTIPLE_MARKERS   | don't add markers in squares that already have markers
+| TARGET2_DONT_PLACE_MARKER     | don't add map marker to selected square
+| TARGET2_DISABLE_BUTTON        | disable "Attack" button in the use item dialog
+
+# Ignore Flags
 | ignore flag           | description
 |-----------------------|------------
 | IGNORE_MOBS_GOOD      | Ignore the mobs on the heroes' side.
@@ -109,8 +150,7 @@
 | IGNORE_MOBS           | Ignore mobs.
 
 # Flags for say_line
-
-| say_line flags            | description
+| say_line flag             | description
 |---------------------------|------------
 | SAY_LINE_NO_ARROW         | do not draw an arrow below or above the dialog
 | SAY_LINE_NO_NAME          | do not draw the hero's name
@@ -125,7 +165,6 @@
 | SAY_LINE_NO_FOCUS         | don't focus camera
 
 # Flags for spawn
-
 | spawn flag                    | Description
 |-------------------------------|---------------------------------------------------------
 | SPAWN_DONT_TRIGGER_ON_SPAWN   | don't trigger on_spawn callback when spawning the object
@@ -133,7 +172,7 @@
 | SPAWN_ATTACHMENT              | for weapons etc., don't generate id & add object to map
 | SPAWN_SILENT                  | do not play spawn_sound when spawning
 
-# Spawner flags
+# Spawner Flags
 | spawner flag                  | Description
 |-------------------------------|-----------------------
 | SPAWNER_FOCUS_CAMERA          | The camera is focused to each spawner in the spawn group.
@@ -143,7 +182,6 @@
 | SPAWNER_NO_WAIT_SPAWNFX       | Don't block for the duration of the spawn FX.
 
 # Conditions
-
 TODO the location of this list is a bit awkward; what would be a better home for it?
 
 | Condition id      |

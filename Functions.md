@@ -879,8 +879,74 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 
 # Implementing Abilities
 ### can_use_item(mob, item_name)
+Returns *true* when *mob* can use item with name *item_name*; otherwise *false*.
+
 ### choose_multiple_targets(mob, item_name, flags, num_targets, options)
+Triggers target selection mode for multiple targets. *num_targets* specifies how many targets to select. See other parameters described below.
+
+```lua
+function use_caltrops(mob, item_name, target_x, target_y)
+    local num_caltrops = 3
+    local map = mob.map
+
+    local targets
+    if target_x then
+        targets = { target_x + target_y * map.width }
+    else
+        local flags = TARGET_UNBLOCKED_FOR_MOVE + TARGET_LOS_FROM_MOB + TARGET_TRAJECTORY + TARGET_NO_STACKING
+        targets = choose_multiple_targets(mob, item_name, flags, num_caltrops)
+    end
+    if targets == nil then return false end
+    -- ...
+    -- throw caltrops to selected squares
+    for i=1,#targets do
+        local target_x, target_y = unpack_xy(targets[i], map.width)
+        -- ...
+    end
+    -- ...
+end
+```
+
 ### choose_target(mob, item_name, flags, options)
+Triggers target selection mode for an item named *item_name*.
+
+| param             | description           |
+|-------------------|-----------------------|
+| mob               | the acting mob
+| item_name         | the name of the item, ability or spell.
+| flags             | See [target flags](Flags#Target-Flags).
+| options           | options is a table with optional parameters, all fields are optional, listed below.
+
+| option                                            | description
+|---------------------------------------------------|--------------------------------
+| range                                             | number, override card's range parameter
+| aoe_iterator(map, target_x, target_y, opt_path)   | function which, given the target coordinates, iterates the affected cells. Optionally the iterator may receive an A* path to target coords.
+| origin_x                                          | number, override the source coordinates of the attack
+| origin_y                                          | number, override the source coordinates of the attack
+| validity_map                                      | a set of packed cell xy-coordinates, these cells are visualized as the range of the attack
+| damage_preview_callback(mob, item_name, x, y)     | a function which can modify the preview damage
+| info_callback(target, x, y)                       | a callback for draw additional info to the screen (e.g. immunities)
+| validate_target_callback(target, x, y)            | a function for doing extra validation to the target, the function may return false and error message to prevent targetting
+| redirect_callback(target, x, y)                   | a function for redirection targeting to another object (e.g. for draw)
+| click_callback(target, x, y)                      | called when clicking on a target (valid or not), return false to invalidate target
+| button_text                                       | if given, a button with the given text is added to the use item dialog
+| flags2                                            | even more targetting flags. See [flags](Flags#Even-More-Target-Flags).
+
+```lua
+-- the actual code from the game for e.g. firing a bow:
+function use_ranged_weapon(mob, item_name, target_x, target_y)
+    if target_x == nil then
+        local flags = TARGET_MOB + TARGET_THING + TARGET_LOS_FROM_MOB + TARGET_TRAJECTORY
+        target_x, target_y = choose_target(mob, item_name, flags)
+        if target_x == nil then return false end
+    end
+
+    spend_item(mob, item_name)
+    ranged_attack(mob, item_name, target_x, target_y)
+    return true
+end
+```
+
 ### compute_damage(mob, damage, damage_flags, damage_type, pierce)
 ### confirm_use_item(mob, item_name, button_text, is_cell_affected, max_affected_range, color, disable_use_button, frame_callback)
 ### damage_tile(map, x, y, dir, dmg, flags, damage_type, pierce, timestamp, attacker)
@@ -890,6 +956,7 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### is_ranged_weapon(weapon_name)
 ### ranged_attack(mob, weapon_name, target_x, target_y, attack_params, execute_attack_callback)
 ### prepare_spell(mob, spell_name, target_x, target_y, counterspell)
+### reset_damage_previews(map)
 ### spend_action_point(mob)
 ### spend_item(mob, item_name)
 ### throw_grenade(mob, grenade_item_name, target_x, target_y)
@@ -1281,7 +1348,6 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### request_end_battle(status, end_flags)
 ### request_unlock_mission(mission_name)
 ### reset_cooldowns(mob)
-### reset_damage_previews(map)
 ### reset_fade(color, value, flags)
 ### reset_ticker(obj)
 ### reset_trail(obj)
