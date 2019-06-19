@@ -36,7 +36,6 @@ end
 ## General
 
 ### name (string)
-
 A string that defines the technical name for the object shown in Asset Browser. This name is used when referring to the object archetype when spawning, finding objects etc. The UI name is derived from this by replacing _ underscores with spaces and title casing the result. If that does not produce acceptable results, the UI name can be overridden with *ui_name*.
 
 TODO naming rules?
@@ -49,7 +48,6 @@ def_object {
 ```
 
 ### ui_name (string, optional)
-
 A string that defines an optional override for the UI name.
 
 ```lua
@@ -61,7 +59,6 @@ def_object {
 ```
 
 ### flags (integer, optional)
-
 A number that dedines optional flags for the object.
 
 ```lua
@@ -75,13 +72,11 @@ def_object {
 See object flags from [Flags](Flags).
 
 ### width (integer, optional)
-
 A number that defines the width (i.e. number of squares occupied on the map's x-axis) of the object in squares. Defaults to 1.
 
 For mobs, the *width* and *height* must be equal.
 
 ### height (integer, optional)
-
 A number that defines the height (i.e. number of squares occupied on the map's y-axis) of the object in squares. Defaults to 1.
 
 For mobs, the *width* and *height* must be equal.
@@ -96,7 +91,6 @@ def_object{
 ```
 
 ### tags (string array, optional)
-
 An array of strings that defines the Asset Browser categories for the object.
 
 ```lua
@@ -108,13 +102,11 @@ def_object{
 ```
 
 ### layer (string, optional)
-
 An optional string that defines the layer of the object. Mostly used by editor tools for determining whether to replace existing objects in a square when a new object is placed, but `"floor"` and `"grass"` layer objects get special treatment when picking with mouse.
 
 Layers used by built-in assets: `"ceiling"`, `"dungeon_clutter"`, `"floor"`, `"grass"`, `"liquid"`, `"plant"`, `"tree"`, `"wall"`, `"whitebox"`
 
 ### snap_to (string, optional)
-
 An optional string that defines how to position the object within a square.
 
 | snap_to         | Description
@@ -135,7 +127,6 @@ def_object{
 **Warning!** Using F_PLACE_CORNER_BLOCKER in combination with *F_FREE_TRANSFORM*, i.e. objects not locked to grid, can cause unpredictable results. So either declare separate objects for gameplay and decorative purposes, or remember to clear F_PLACE_CORNER_BLOCKER afterwards.
 
 ### fog_tile (special, optional)
-
 Defines the pattern the object creates when updating the fog of war. It can be either an integer or an array of integers. In case of just a single integer, the only option is used when updating the fog. In case of multiple values, object's facing + 1 is used as index to the table. See facing from [Concepts](Concepts).
 
 | fog_tile              | Description           
@@ -163,7 +154,6 @@ def_object{
 ```
 
 ### heightmap_sample_radius (float, optional)
-
 An optional integer that defines the sampling radius in meters to use when placing the object on a heightmapped ground. If not defined, a single point at the center of the square is used.
 
 ```lua
@@ -188,7 +178,6 @@ TODO
 ## Model Component
 
 ### model (string)
-
 A string that defines a path to the file containing the mesh for the model. The extension is a bit weird for modding purposes; it must be .fbx in this declaration although at runtime it will be mapped to .model.
 
 When defined, makes the object to have a model component. If left out, the object won't have a model component, but can have other components such as particles or lights.
@@ -204,7 +193,6 @@ def_object{
 ```
 
 ### model_position (vec, optional)
-
 An optional vector that defines an offset for the model from the root node location.
 
 ```lua
@@ -216,7 +204,6 @@ def_object{
 ```
 
 ### model_rotation (vec, optional)
-
 An optional vector that defines the Euler angles (xyz) in radians for the model.
 
 ```lua
@@ -228,7 +215,6 @@ def_object{
 ```
 
 ### model_scale (special, optional)
-
 An optional value that can be:
 * a float for defining an uniform scaling factor for the model
 * a vec for defining non-uniform scaling factors for the model
@@ -250,15 +236,12 @@ def_object{
 ```
 
 ### model_bounds (vec, optional)
-
 An optional vec that defines custom bounding box for the object.
 
 ### model_material (string, optional)
-
 An optional string that defines the name of the material override to use instead the material defined by the model.
 
 ### model_material_overrides (hash, optional)
-
 An optional hash map that defines material overrides for multiple meshes in the model.
 
 ```lua
@@ -271,11 +254,9 @@ def_object{
 ```
 
 ### model_clone_material (boolean, optional)
-
 An optional boolean that defines whether to create an instance specific copy of the material. Used for e.g. animating materials.
 
 ### model_render_mode (string, optional)
-
 An optional string that defines how the model should be rendered.
 
 | model_render_mode |           | 
@@ -289,7 +270,6 @@ An optional string that defines how the model should be rendered.
 | wireframe         | **Only rendered in the editor!**
 
 ### model_cast_shadow (boolean, optional)
-
 An optional boolean that defines if the model casts shadows. Defaults to true.
 
 ### model_lod_distances
@@ -414,20 +394,17 @@ An optional string that defines the effect to spawn when the mob dies.
 | any_other_value  | Spawn `"any_other_value"`
 
 ### mob_hit_effect (string, optional)
-
 An optional string that defines the name of the effect to spawn when the mob is hit.
 
 ### mob_hit_flash_intensity (float, optional)
 TODO
 
 ### mob_description (string, optional)
-
 An optional string that defines the short description of the mob, which is shown when hovering the mob with the mouse.
 
 TODO lore text
 
 ### loot_class (integer, optional)
-
 An optional integer that defines whether to drop loot or not.
 
 | loot_class    | value
@@ -446,7 +423,6 @@ TODO
 ## Animation Component
 
 ### anims (hashmap)
-
 When this property is defined on an object, the animator component is created for it. The anims property defines a mapping between wellknown animation names and the corresponding animation files, as defined in the [file formats doc](File-Formats). Again, the extension is a bit weird for modding purposes; although the file extension must .animation, here the extension needs to be .fbx.
 
 Example:
@@ -471,11 +447,9 @@ Here is a non-exhaustive list of wellknown animation names for different kinds o
 | mobs              | move                      | When move1 and move2 are not defined, this is used when moving. Intended for defining the entire move loop for moving one square.
 
 ### anim_random_start_time (boolean, optional)
-
 Randomize the location in the **idle** animation when the object is spawned. This is to prevent e.g. all trees moving in sync.
 
 ### anim_play_on_init (string, optional)
-
 An optional string that defines which animation to play when the object is initialized after spawning. For non-temporary objects you may need to do some housekeeping after a savegame has been loaded in order to prevent the animation from playing.
 
 ```lua
@@ -493,7 +467,6 @@ def_object{
 ```
 
 ## Trail Component
-
 TODO
 
 ```lua
@@ -517,7 +490,6 @@ def_object{
 ```
 
 ### trail_type (string)
-
 Must be `"swipe"` to declare the trail component.
 
 ### trail_max_segments (integer)
@@ -540,7 +512,6 @@ Must be `"swipe"` to declare the trail component.
 ## Interaction
 
 ### interaction_type (string, optional)
-
 An optional string that defines how the object can be interacted with.
 
 You can define this also on the object instances to create instance specific overrides.
@@ -553,11 +524,9 @@ You can define this also on the object instances to create instance specific ove
 | "directed"        | The object can be interacted only from one direction. Only supported for objects with `snap_to = "edge"`.
 
 ### interaction_draw_outline (boolean, optional)
-
 An optional boolean that lets you turn of the mesh outline when hovering the interactive object. Defaults to *true*.
 
 ### interaction_tick_color (integer, optional)
-
 An optional integer that lets you set the color of the mouse "tick" when the object is hovered.
 
 ```lua
@@ -576,11 +545,9 @@ An optional integer that lets you set the color of the mouse "tick" when the obj
 ```
 
 ### tooltip_priority (integer, optional)
-
 An optional integer that defines the priority of the tooltip of the interactive object. Smaller priority is shown first. Supported range is [0..2].
 
 ### trigger_flags (integer)
-
 This property is mandatory when you define an interactive object with *interation_type* of "move_to".
 
 | trigger_flags     | Description
@@ -598,7 +565,6 @@ Called before the object is deactivated. For pressure plates and such.
 ## Light Component
 
 ### light_type (string)
-
 Defining this property creates the light component for the object.
 
 | light_type    | Description
@@ -609,7 +575,6 @@ Defining this property creates the light component for the object.
 | spot          |
 
 ### light_position (vec, optional)
-
 An optional vector that defines an offset for the light from the light's parent node, which is either the object's root node or whatever defined by *light_parent*.
 
 ```lua
@@ -621,7 +586,6 @@ def_object{
 ```
 
 ### light_rotation (vec, optional)
-
 An optional vector that defines the Euler angles (xyz) in radians for the light.
 
 ```lua
@@ -634,7 +598,6 @@ def_object{
 ```
 
 ### light_parent (string, optional)
-
 An optional string that defines the name of the parent node of the light. This lets you attach lights to specific bones on the skeleton.
 
 Use Model->Nodes in editor to look up the names.
@@ -648,7 +611,6 @@ def_object{
 ```
 
 ### light_color (vec, optional)
-
 An optional vector that defines the color of the light for directional, point and spot lights. For ambient lights, sets the positive zenith color. Defaults to white.
 
 ```lua
@@ -660,11 +622,9 @@ def_object{
 ```
 
 ### light_color2 (vec, optional)
-
 An optional vector that defines the horizon color for ambient lights. Defaults to white.
 
 ### light_color3 (vec, optional)
-
 An optional vector that defines the negative zenith color for ambient lights. Defaults to white.
 
 ```lua
@@ -679,57 +639,44 @@ def_object{
 ```
 
 ### light_intensity (float, optional)
-
 An optional float that defines the intensity of a light. Defaults to 1.0.
 
 ### light_range (float, optional)
-
 An optional float that defines the range of a light in meters. Defaults to 10.0.
 
 ### light_flicker_frequency (float, optional)
-
 An optional float that defines the flickering frequency of the light.
 
 ### light_flicker_amplitude (float, optional)
-
 An optional float that defines the flickering amplitude of the light.
 
 ### light_cast_shadow (boolean, optional)
-
 An optional boolean that defines whether the light casts shadows.
 
 ### light_blur_shadow (boolean, optional)
-
 An optional boolean that defines whether the shadow map is blurred.
 
 ### light_shadow_map_size (integer, optional)
-
 An optional integer that defines the dimensions of the shadow map for the light.
 
 ### light_sun (boolean, optional)
-
 An optional boolean, which determines whether the light is a sun. Direction of the suns - unless free-transformed - is controlled by the game. Lights declared as suns are accessible from map.suns.
 
 ### light_auto_destroy (boolean, optional)
-
 When set to true, the game will destroy the object in question when the light has faded out. See *light_fade_out*.
 
 ### light_spot_angle (float, optional)
-
 An optional float that defines the spot angle in radians.
 
 ### receive_shadows (boolean, optional)
-
 An optional boolean that determines whether the object receives shadows. Set to false for e.g. skydomes. Defaults to *true*.
 
 ### light_fade_out (float, optional)
-
 An optional boolean that determines the fade out duration in seconds. The fade starts immediately when the object is spawned. Use in conjunction with `light_auto_destroy = true` and `flags = F_TEMPORARY` to create short flash effects.
 
 Mutually exclusive with *light_fade_in*.
 
 ### light_fade_in (float, optional)
-
 An optional boolean that determines the fade in duration in seconds for the light. The fade starts immediately when the object is spawned.
 
 Mutually exclusive with *light_fade_out*.
@@ -739,13 +686,11 @@ Mutually exclusive with *light_fade_out*.
 **Valid for directional lights only**.
 
 ### light_robust_shadow_map (boolean, optional)
-
 An optional boolean that determines whether to use "more robust" algorithm for shadow map generation. Defaults to *false*. **Valid for directional lights only**.
 
 ## Particle Component
 
 ### particle_system (string)
-
 A string that defines the name of the particle system associated with the object in question. When set, creates the particle system component.
 
 ```lua
@@ -763,7 +708,6 @@ def_object {
 ```
 
 ### particle_parent (string, optional)
-
 An optional string that defines the name of the parent node of the particle system. This lets you attach particle systems to specific bones on the skeleton.
 
 Use Model->Nodes in editor to look up the names.
@@ -777,7 +721,6 @@ def_object{
 ```
 
 ### particle_position (vec, optional)
-
 An optional vector that defines an offset for the particle system from the particle system's parent node, which is either the object's root node or whatever defined by *particle_parent*.
 
 ```lua
@@ -791,36 +734,29 @@ def_object{
 ### particle_rotation (vec, optional)
 
 ### particle_auto_destroy (boolean, optional)
-
 When set to true, the game will destroy the object in question when the particle system is dead:
 
 * opacity of the particle system is 0.0
 * or the particle system has been stopped and the number of particles in the system is 0
 
 ### particle_warm_up (float, optional)
-
 An optional float, which defines the number of seconds to warm up the particle system when spawned.
 
 ### particle_follow_camera (boolean, optional)
-
 An optional boolean, which defines whether the particle system will follow the camera. Useful for e.g. spawning fog particles.
 
 ### particle_sort_offset (float, optional)
-
 An optional float that lets you add an offset to depth in order to tweak the render order of transparent objects.
 
 ### particle_unbounded (boolean, optional)
-
 An optional boolean that determines whether the particle system is unbounded or a bounding box is used for culling. Defaults to *false*.
 
 ### particle_opacity (float, optional)
-
 An optional float that specifies the opacity of the particle system.
 
 ## Sounds
 
 ### footstep_sound (string, optional)
-
 An optional string the defines the sound set to be played when the heroes walk on the object.
 
 | footstep_sound    |
@@ -829,7 +765,6 @@ An optional string the defines the sound set to be played when the heroes walk o
 | "soft"            |
 
 ### spawn_sound (string, optional)
-
 An optional string the defines the name of the sound to be played when the object is spawned.
 
 ```lua
@@ -847,7 +782,6 @@ An optional string the defines the name of the sound to be played when the objec
 If you are creating a door of your own, wiring *on_interact* to *interact_door* may be beneficial. This documentation refers to doors supported by *interact_door*.
 
 ### door_type (string)
-
 A mandatory string that defines the details of opening the door.
 
 | door_type             | Description 
@@ -858,7 +792,6 @@ A mandatory string that defines the details of opening the door.
 | portcullis_downwards  | A portcullis. The object must have "open" and "close" animations.
 
 ### door_open_sound (string, optional)
-
 An optional string the defines the name of the sound to be played when the door is opened.
 
 ```lua
@@ -874,7 +807,6 @@ An optional string the defines the name of the sound to be played when the door 
 ## Callbacks
 
 ### timer (function(obj, time_in_seconds), optional)
-
 Allows you to define a function that gets called on each frame before rendering.
 
 ```lua
@@ -890,7 +822,6 @@ def_object{
 ```
 
 ### dynamic_geometry_func (function(obj, time_in_seconds), optional)
-
 Allows you to create dynamic geometry. The function will be called on each frame during rendering.
 
 TODO minimal example
