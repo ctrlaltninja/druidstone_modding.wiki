@@ -1,8 +1,6 @@
-# Concepts
+This document introduces the key concepts you need to understand in order to create mods.
 
-This document introduces the concepts you need to understand in order to create mods.
-
-# Missions, levels and maps
+# Missions, Levels and Maps
 In Druidstone, players complete **missions**. Missions are defined with [def_mission TODO link](Functions).
 On the world map, missions are bound to **sites**, specific locations on the world map. Sites are defined with [def_site TODO link](Functions).
 
@@ -19,7 +17,6 @@ When a level file is loaded, all the objects defined in it are spawned, event ha
 ## Map Lifetime
 
 ### Hooks
-
 Before we can dive into the life and death of maps, we need to discuss hooks. Hooks are predefined extension points, where you can bind your custom code. Handlers for hooks are declared in level scripts.
 
 There can be only one one handler for a specific event; registering a new hook will replace the old one.
@@ -27,7 +24,6 @@ There can be only one one handler for a specific event; registering a new hook w
 TODO add an example of capturing the old hook and calling that from the new hook?
 
 ## Level hooks
-
 Once the games loads a level successfully, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with well-known names:
 
 ```lua
@@ -105,7 +101,7 @@ This defines only the **architype** of the object; this makes the object visible
 
 Object definitions are covered in length in [Object Definitions](Object-Definitions).
 
-## x, y and facing
+## X, Y and Facing
 Object's location on the map is determined by its x- and y-coordinates, and it's orientation by its facing:
 
 ```lua
@@ -145,7 +141,7 @@ Mobs are a special case of objects. Mobs are given extra treatment by the game a
 ## Things
 Things are a special case of mobs - they don't actually move and they don't a chance to act. But they can be attacked and destroyed. Things are used for implementing such objects as chests, crates, exploding barrels etc.
 
-## Object hooks
+## Object Hooks
 Object hooks are called for each object during the lifetime of the object. Handlers for some typical hooks can be set from the editor, but some have to be set programmatically using the level hooks.
 
 To set the hooks from the editor, select the object and see the **Hooks** submenu in **Object** panel. The available values listed in dropdown are populated from the level script, so save the level script and press CTRL+R in the editor to reload the level before trying to associate it with the object in question.
