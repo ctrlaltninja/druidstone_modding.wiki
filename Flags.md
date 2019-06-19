@@ -174,6 +174,21 @@ Set through option.flags2 parameter of *choose_target* and *choose_multiple_targ
 | DT_WATER              |
 | DT_CURE               |
 
+# Move Flags
+-- flags for push_mob() and update_mob_movement()
+| move flag                     | description
+|-------------------------------|------------
+| MOVE_IGNORE_BLOCKING          | ignores all blocking when moving
+| MOVE_STARTING                 | move is just starting; use start animations if available
+| MOVE_ENDING                   | move is ending; do not allow overshooting and make it possible to detect whether mob is still going to move
+| MOVE_SILENT                   |
+| MOVE_NO_OPPORTUNITY_ATTACKS   | do not provoke opportunity attacks when moving
+| MOVE_NO_GUARDING              | do not provoke guarding when moving
+| MOVE_SLIDE                    | don't play movement animations, just slide the mob to place (for knockback etc.)
+| MOVE_WALK                     | don't run, walk
+| MOVE_KNOCKBACK                | knockbacking ignores pits, etc.
+| MOVE_IGNORE_HAZARDS           | do not let hazards such as caltrops block the movement
+
 # Ignore Flags
 | ignore flag           | description
 |-----------------------|------------

@@ -789,8 +789,23 @@ Prepare a plan for *mob* to move to the same square as an object with script nam
 | delay_in_seconds  | time to wait before the *mob* starts walking
 | offset            | an optional vector offset to move to a location that is not on the map grid
 
-### push_mob(mob, dir, flags)
-### push_mob_async(mob, dir, flags, time_multiplier)
+### push_mob(mob, dir, [move_flags])
+Make *mob* move one square to direction specified by *dir*. This blocks until the mob has moved.
+
+### push_mob_async(mob, dir, move_flags, time_multiplier)
+Make *mob* move one square to direction specified by *dir*.
+
+This updates only game mechanics and exits immediately. Use together with update_mob_movement(),
+which moves all the model(s) in place for pushed mobs.
+
+When succesful, returns *true*; on failure returns *false, error*
+| error         | description
+|---------------|------------
+| "cannot_act"  | the mob is dead or otherwise disabled
+| "moved"       | the mob was moved to a unexpected location (e.g. teleport, knockback)
+| "blocked"     | the move is blocked
+| "custom"      | callback triggered and prevented the movement
+
 ### push_mobs_away(map, x, y, visited)
 ### revive_mob(mob, instant)
 ### restore_weapons(mob, duration)
@@ -836,6 +851,11 @@ Sets the mob flag specified by *flag* on for *mob*. See [Mob Flags](Flags#mob-fl
 ### turn_mob_relative(mob, rel_dir)
 ### turn_mob_towards(mob, x, y, speed, force_turn_anims)
 ### turn_mob_towards_async(mob, x, y, delay_in_seconds)
+
+### update_mob_movement(map)
+Updates and animates world space transforms for all moving mobs.
+Use push_mob() and push_mob_async() to actually move the game objects.
+
 ### update_weapons(mob)
 
 ## Heroes
