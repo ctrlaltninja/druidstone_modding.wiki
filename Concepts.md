@@ -24,7 +24,7 @@ There can be only one one handler for a specific event; registering a new hook w
 TODO add an example of capturing the old hook and calling that from the new hook?
 
 ## Level hooks
-Once the games loads a level successfully, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with well-known names:
+Once the game loads a level successfully, the game starts calling the lifetime hooks from the level script. These are just plain old Lua functions with well-known names:
 
 ```lua
 function on_init_map(map)
@@ -82,7 +82,17 @@ During the battle mode, the game calls on_draw_objectives check whether victory 
 ### Map Teardown
 Once the victory or defeat conditions are met, following things take place:
 
-TODO
+1. on_battle_end is called.
+1. if the battle ended in victory:
+    1. victory: on_battle_victory is called. If the handler returns *true*, the standard group shot camera is skipped.
+    1. victory: on_complete_mission is called for the current campaign.
+    1. victory: outro is shown:
+        * camera points at an object with script name `outro_camera` if it exists
+        * on_init_outro is called. The purpose of this is to arrange the map before fading in: position heroes, spawn new mobs etc.
+        * if the user presses ESC twice, on_skip_outro is called. The purpose of this is to make persistent changes that would happen during the outro, such as unlocking new heroes. Rarely needed.
+        * on_battle_outro is called.
+        * if the mission definition has next_mission defined, the next mission is started
+        * otherwise the worldmap is shown
 
 # Objects
 Levels and maps are built from objects. Objects come in two main flavors: objects and moving objects aka mobs. Objects provide static gameplay and visual aspects of the game, and mobs can move, act etc. Objects are not fully static; they can have interactive aspects to them, e.g. levers, pressure plates...
