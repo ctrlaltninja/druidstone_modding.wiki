@@ -13,15 +13,31 @@ TODO: battle phases
 
 # Objects
 
-TODO: arch objects, instances
+Maps are built from objects. Objects come in two main flavors: objects and moving objects aka mobs. Objects provide static gameplay and visual aspects of the game, and mobs can move, act etc. Objects are not fully static; they can have interactive aspects to them, e.g. levers, pressure plates etc.
+
+Objects are defined with def_object function. This defines the dungeon_pillar object that you see in all dungeons:
+```lua
+def_object{
+	name = "dungeon_pillar",
+	model = "data/models/dungeon_pillar_01.fbx",
+	flags = F_IGNORE_HEIGHT + F_PLACE_CORNER_BLOCKER,
+	tags = { "dungeon", "arken" },
+	snap_to = "vertex",
+}
+```
+This defines only the **architype** of the object; this makes the object visible in the editor's Asset Browser, and then you use the editor tools to create **instances** of the object. Architype provides the default properties for the object, but many of the properties can be modified for each instance separately.
+
+Object definitions are covered in length in [Object Definitions](Object-Definitions).
 
 ## x, y and facing
 
 Object's location on the map is determined by its x- and y-coordinates, and it's orientation by its facing:
 
-    local x, y, facing = obj.x, obj.y, obj.facing
-    set_facing(obj, add_dir45(facing, 1))   -- turn the object 45 degrees clockwise
-    set_pos(obj, x + 1, y - 1)              -- move the object one square to "north-east"
+```lua
+local x, y, facing = obj.x, obj.y, obj.facing
+set_facing(obj, add_dir45(facing, 1))   -- turn the object 45 degrees clockwise
+set_pos(obj, x + 1, y - 1)              -- move the object one square to "north-east"
+```
 
 The facing can have following values:
 
@@ -36,13 +52,25 @@ The facing can have following values:
 | 6         | SW
 | 7         | NW
 
+Objects can be broken free from the grid based placement in editor when translating with CTRL key held down. These objects have F_FREE_TRANSFORM flag set on, and they are usually used for visual aspects only. The game mechanics mostly ignore free transformed objects. For instance, free transformed dungeon_pillar do not actually block any mobs, so mobs will gladly walk through them.
+
+Free transforms apply to x- and z-axis in world space. Grid locked objects can still have their y coordinate set freely. This creates a common issue when decorating levels with objects that have blocking behavior: e.g. placing dungeon_pillars high above the floor level still blocks mobs when the pillar is grid locked. This can be fixed in two ways:
+* make the object freetransformed
+* or remove the blocking flags from the object instance.
+
 ## Mobs
 
-TODO
+Mobs are a special case of objects. Mobs are given extra treatment by the game as long as they are not disabled with the F_DISABLED flag:
+* mobs receive movement points on each round
+* mobs receive action points on reach round
+* mobs can be attacked
+* mobs can be killed, i.e. they have HP
+* mobs can have conditions
+* the ai_routine of each mob is executed during the enemy phase
 
 ## Things
 
-TODO
+Things are a special case of mobs - they don't actually move and they don't a chance to act. But they can be attacked and destroyed. Things are used for implementing such objects as chests, crates, exploding barrels etc.
 
 # Hooks
 

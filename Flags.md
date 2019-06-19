@@ -69,6 +69,35 @@
 | MF_CANT_INTERACT		    	| for summoned shidos, prevent them from using interactive objects
 | MF_GUARD_ATTACKED		    	| mob has already performed its guarding attack
 
+# Item flags
+| item flag             | description
+|-----------------------|------------
+| IF_CONSUMABLE			| spend the item from inventory when it is used
+| IF_ACTION				| spend an action point when the item is used
+| IF_END_TURN			| using this item costs all remaining action and movement points
+| IF_FOCUSABLE			|
+| IF_SPELL				| the ability is a spell (for suffocate, steal spell and dead_magic_zone achievement)
+| IF_OFFENSIVE			| performing this action ends invisibility
+| IF_NO_ALLY_CONFIRM	| do not ask for confirmation when targeting an offensive action to a friendly
+| IF_PRIMARY_ATTACK		| show the damage & range of this item/ability in tooltips
+| IF_HIDDEN				| don't show this item/ability in training, merchant and inventory dialogs
+| IF_TEMPORARY			| temporary items are removed from inventory at the end of mission
+| IF_ARTIFACT			| this flag is an artifact ;)
+| IF_UNDOABLE			|
+| IF_BASIC_ATTACK		| basic attack ability that can be used when stunned
+| IF_LIGHT_WEAPON		| this is currently unused
+| IF_HEAVY_WEAPON		| only Leonhard can use heavy weapons
+| IF_BOW				| only Aava can use bows
+| IF_STAFF				| only Oiko can use staffs
+| IF_SPEAR				| combat training does not apply to spears
+| IF_LEFT_HAND_WEAPON	| attach the weapon to left hand (for bows)
+| IF_TWO_HANDED_WEAPON	| equipping a two-handed weapon needs two weapon slots
+| IF_LIGHT_ARMOR		| this is currently unused
+| IF_HEAVY_ARMOR		| this is currently unused
+| IF_MAGE_ARMOR			|
+| IF_NINJA_ARMOR		|
+| IF_CAP_BITS			| IF_LIGHT_WEAPON + IF_HEAVY_WEAPON + IF_BOW + IF_STAFF + IF_MAGE_ARMOR + IF_NINJA_ARMOR
+
 # Ignore flags
 | ignore flag           | description
 |-----------------------|------------

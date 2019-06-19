@@ -297,40 +297,56 @@ TODO
 
 ## Mob Component
 
-### mob_hp, mob_hp_easy, mob_hp_hard (integer)
+### ai_routine (table)
+Defines the AI routine for the mob.
 
+AI routine for `skeleton_archer` looks like this:
+```lua
+    ai_routine = {
+        -- first the archer tries a ranged attack with the special attack "arrow_attack", defined below.
+        -- The probability is 1.0.
+        { ai_ranged_attack, "arrow_attack", 1.0 },
+        -- if ai_ranged_attack did nothing, the AI moves on and tries a melee attack next
+        ai_melee,
+    },
+    arrow_attack = {
+        flags = IF_ACTION + IF_OFFENSIVE + IF_PRIMARY_ATTACK,
+        projectile_type = "arrow_projectile",
+        on_use_item = use_ranged_weapon,
+        range = 6,
+        pierce = 1,
+        damage = "b",
+        attack_sound = "bow",
+        description = "Deal %damage damage to a target within %range squares.",
+    },
+```
+
+### mob_hp, mob_hp_easy, mob_hp_hard (integer)
 Mandatory integer values that define the maximum HP for the mob on different difficulty levels.
 
 ### mob_flags (integer)
-
 Mandatory flags for the mob. See mob flags from [Flags](Flags).
 
 ### mob_armor, mob_armor_easy, mob_armor_hard (integer)
-
 Mandatory integer values that define the armor of the mob on different difficulty levels.
 
 On mob instances, you can define *mob_armor_bonus* to increase instance specific armor.
 
 ### mob_xp (integer)
-
 A mandatory integer that defines how many XP the heroes receive when the mob is defeated.
 
 ### mob_speed (integer)
-
 A mandatory integer that defines the movement speed of the mob, i.e. how many movement_points it receives on each round.
 
 ### mob_damage, mob_damage_easy, mob_damage_hard
-
 A mandatory integer that defines how much damage the mob does with its basic melee attack on different difficulty levels.
 
 ### mob_move_anim_speed (float)
-
 A mandatory float that defines how fast the game should move the mob's root node in the world space when the mob is moving.
 
 TODO formula to calculate this
 
 ### immunities (integer, optional)
-
 A mandatory integer that defines the immunities for the mob. This applies only to conditions; there are other immunity-kind qualities, which can be set using mob flags. See above.
 
 ```lua
@@ -383,15 +399,12 @@ def_object{
 |IMMUNE_ALL			    |
 
 ### mob_thing (boolean, optional)
-
 An optional boolean that determines whether the mob is a thing or just a mob. All things are mobs, but not all mobs are things.
 
 ### mob_spawn_on_death (string, optional)
-
 An optional string that defines the name of the object to spawn when the mob dies.
 
 ### mob_death_effect (string, optional)
-
 An optional string that defines the effect to spawn when the mob dies.
 
 | mob_death_effect | description
