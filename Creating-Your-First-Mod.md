@@ -8,7 +8,7 @@ The mods will be stored in Documents/Ctrl Alt Ninja/Druidstone/mods folder, wher
 
 ## Making a new level
 
-The "Create New Mod" command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the tutorial videos (TODO: link to Juho's videos) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.
+The "Create New Mod" command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the [tutorial videos](https://www.youtube.com/playlist?list=PLY5OZPsccbrWooeM8sHzo17TM79FJhJu1) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.
 
 ## Testing the level in game
 

@@ -44,4 +44,5 @@ And that's it, have fun modding!
 
 # Useful Resources
 
+* [Official Druidstone Video Tutorials](https://www.youtube.com/playlist?list=PLY5OZPsccbrWooeM8sHzo17TM79FJhJu1)
 * [Lua Language Reference](https://www.lua.org/manual/5.1/)
