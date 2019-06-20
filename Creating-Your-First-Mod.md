@@ -1,4 +1,4 @@
-This tutorial describes how to set up your first mod. You need the latest version of Druidstone with modding support (minimum version 1.1.8), [the official Druidstone asset pack](https://https://github.com/ctrlaltninja/druidstone_modding) and a text editor suitable for scripting such as [Notepad++](https://notepad-plus-plus.org/) or [Sublime Text](https://www.sublimetext.com/).
+This tutorial describes how to set up your first mod. You need the latest version of Druidstone with modding support (minimum version 1.1.8) and a text editor suitable for scripting such as [Notepad++](https://notepad-plus-plus.org/) or [Sublime Text](https://www.sublimetext.com/).
 
 Launch the Druidstone Editor by starting the game and selecting Mods from the main menu. This will bring up the Mod Manager where you can see all installed mods and where you can enable/disable mods. Click on the Launch Editor button at the bottom of the dialog.
 

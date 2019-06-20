@@ -2,7 +2,7 @@ To complete a mod you need to add your missions somewhere on the world map so th
 
 To add a new site do the following:
 
-1. Locate the world_map.level which is included in the official Druidstone asset pack and open it up in the editor by selecting "Open" from the File menu.
+1. Locate the world_map.level which is included in the official Druidstone [asset pack](https://github.com/ctrlaltninja/druidstone_modding/tree/master/asset_pack) and open it up in the editor by selecting "Open" from the File menu.
 
 2. The sites are regular interactive objects on the world map. Place a new object, such as "map_egg" or "map_cave_entrance" to the world map. Hold down Ctrl for precise positioning. You probably want to use "Stick to Ground" or "Raycast Height" options so that the site is placed exactly on the ground.
 

@@ -20,7 +20,7 @@ To put it another way, **these rules are in place to make modding fair, fun and 
 
 * We may use footage and/or screenshots from any published mods for promoting Druidstone.
 
-* You may only modify or redistribute those original or modified Druidstone game assets (this includes, but is not limited to, software, code, Lua files, graphics, writing and audio) that we have explicitly released for creating Druidstone mods. Any other use, commercial or non-commercial, for these assets is forbidden. From time to time we may update the contents of the asset pack. Therefore you may not redistribute or mirror the asset pack or any of the assets contained within, except as packaged into a mod.
+* You may only modify or redistribute those original or modified Druidstone game assets (this includes, but is not limited to, software, code, Lua files, graphics, writing and audio) that we have explicitly released for creating Druidstone mods. Any other use, commercial or non-commercial, for these assets is forbidden. From time to time we may update the contents of the [asset pack](https://github.com/ctrlaltninja/druidstone_modding/tree/master/asset_pack). Therefore you may not redistribute or mirror the asset pack or any of the assets contained within, except as packaged into a mod.
 
 * We reserve the right to revise these rules at any time, with immediate and retroactive effect.
 
