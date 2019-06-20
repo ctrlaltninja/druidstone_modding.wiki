@@ -1,5 +1,3 @@
-# Creating Your First Mod
-
 This tutorial describes how to set up your first mod. You need the latest version of Druidstone with modding support (minimum version 1.1.8), [the official Druidstone asset pack](https://https://github.com/ctrlaltninja/druidstone_modding) and a text editor suitable for scripting such as [Notepad++](https://notepad-plus-plus.org/) or [Sublime Text](https://www.sublimetext.com/).
 
 Launch the Druidstone Editor by starting the game and selecting Mods from the main menu. This will bring up the Mod Manager where you can see all installed mods and where you can enable/disable mods. Click on the Launch Editor button at the bottom of the dialog.
@@ -12,7 +10,7 @@ The mods will be stored in Documents/Ctrl Alt Ninja/Druidstone/mods folder, wher
 
 Each mod should have a few standard files:
 
-**mod_main.lua** is the main Lua script file of the mod. This is where you would defined your custom assets or make alterations to existing game assets. New missions and world map sites need to be defined here. You can also import other Lua files, which is a handy way to organize larger mods.
+**mod_main.lua** is the main Lua script file of the mod. This is where you would define your custom assets or make alterations to existing game assets. New missions and world map sites need to be defined here. You can also import other Lua files, which is a handy way to organize larger mods.
 
 **mod_info.lua** is a file generated and managed by the editor. It holds an unique identifier for your mod. You should not need to edit the file yourself.
 
