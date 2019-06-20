@@ -1237,7 +1237,46 @@ See [get_attack_params()](Functions#get_attack_paramsmob-item_name).
 ### get_total_ability_uses(hero_state, ability_name, add_power_bonuses)
 ### get_xp_for_next_level(current_level)
 
+# Campaign
+### def_mission(def)
+Declares a new mission.
+```lua
+def_mission{
+	name = "testmod.test",
+	site = "testmod.test_site",
+	ui_name = "Test Mission",
+	level_filename = "mod_data/levels/test.level",
+	letter_text =
+		"From: The devs\n" ..
+		"To: To all modders\n" ..
+		"Subject: Welcome!\n\n" ..
+		"Welcome to modding Druidstone! We hope to see lots of cool mods in the coming months.",
+	locked = false,
+	loot = { "testmod.shovel", "testmod.t_shirt", "testmod.necklace" },	-- contents of the loot box
+}
+```
+
 # World Map
+### def_site(def)
+Declares a new site. After declaration, the site needs to visualized on the world map using global hook *on_enter_world_map*.
+
+```lua
+-- define a new site on the world map
+def_site{
+	name = "testmod.test_site",
+	ui_name = "O'Mighty Site of Testing",
+}
+
+-- make alterations to the world map
+register_global_hook("on_enter_world_map", function(map)
+	local site = spawn("map_herb_plant", map, 0, 0, 0)
+	register_named_obj(map, site, "testmod.test_site")
+	set_world_pos3(site, 103.9435, 1.2914, -129.9235)
+	set_world_rot_euler(site, 0.0, math.rad(39,4243), 0.0)
+	set_obj_scale3(site, 0.45, 0.45, 0.45)
+end)
+```
+
 ### hide_site(map, site_name, hide)
 ### reveal_site(map, site_name)
 
@@ -1341,11 +1380,9 @@ See [get_attack_params()](Functions#get_attack_paramsmob-item_name).
 ### def_edit_tool(def)
 ### def_gui_element(name, format)
 ### def_material(def)
-### def_mission(def)
 ### def_mob(def)
 ### def_object(desc, aux, remember)
 ### def_shader(def)
-### def_site(def)
 ### def_swipe(name, material, speed)
 ### def_texture(filename, format)
 ### def_texture_array(filename, width, height, array_size, format)

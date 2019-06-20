@@ -1,8 +1,8 @@
 This document introduces the key concepts you need to understand in order to create mods.
 
 # Missions, Levels and Maps
-In Druidstone, players complete **missions**. Missions are defined with [def_mission TODO link](Functions).
-On the world map, missions are bound to **sites**, specific locations on the world map. Sites are defined with [def_site TODO link](Functions).
+In Druidstone, players complete **missions**. Missions are defined with [def_mission](Functions#def_missiondef).
+On the world map, missions are bound to **sites**, specific locations on the world map. Sites are defined with [def_site](Functions#def_sitedef).
 
 A mission takes place on a **level**, which consists of
 
