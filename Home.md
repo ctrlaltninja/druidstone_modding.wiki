@@ -30,6 +30,7 @@ And that's it, have fun modding!
 
 # User guides
 * [Creating Your First Mod](Creating-Your-First-Mod)
+* [Anatomy of a Druidstone Mod](Anatomy-Of-A-Mod)
 * [Creating a New Site on the World Map](Creating-A-New-Site)
 * [Concepts](Concepts)
 * [Editor Keyboard Shortcuts](Editor-Keys)

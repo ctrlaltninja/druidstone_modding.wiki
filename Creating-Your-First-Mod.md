@@ -6,16 +6,6 @@ To create your first mod, select "Create New Mod" from the Mods menu at the top 
 
 The mods will be stored in Documents/Ctrl Alt Ninja/Druidstone/mods folder, where Documents is your Windows documents folder. Browse to the folder and you should see the mod you just created there.
 
-## Anatomy of a Druidstone mod
-
-Each mod should have a few standard files:
-
-**mod_main.lua** is the main Lua script file of the mod. This is where you would define your custom assets or make alterations to existing game assets. New missions and world map sites need to be defined here. You can also import other Lua files, which is a handy way to organize larger mods.
-
-**mod_info.lua** is a file generated and managed by the editor. It holds an unique identifier for your mod. You should not need to edit the file yourself.
-
-**mod_data/** is a folder where all custom assets such as new levels, models, textures and particle systems go. The editor automatically creates a few subfolders for organizing your assets. You may create additional folders yourself if you like.
-
 ## Making a new level
 
 The "Create New Mod" command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the tutorial videos (TODO: link to Juho's videos) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.

@@ -799,8 +799,9 @@ This updates only game mechanics and exits immediately. Use together with update
 which moves all the model(s) in place for pushed mobs.
 
 When succesful, returns *true*; on failure returns *false, error*
-| error         | description
-|---------------|------------
+
+| error         | description|
+|---------------|------------|
 | "cannot_act"  | the mob is dead or otherwise disabled
 | "moved"       | the mob was moved to a unexpected location (e.g. teleport, knockback)
 | "blocked"     | the move is blocked
