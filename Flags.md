@@ -174,6 +174,28 @@ Set through option.flags2 parameter of *choose_target* and *choose_multiple_targ
 | DT_WATER              |
 | DT_CURE               |
 
+# A* Flags
+| A* flag                               | description
+|---------------------------------------|------------
+| ASTAR_ADJACENT                        | find path to adjacent cell of target
+| ASTAR_PARTIAL                         | return partial (shortest) path if path to target could not be found
+| ASTAR_DISTANCE                        | return only the distance to target instead of path. This is a bit dangerous, as it returns the number of steps instead of the number of moves the path takes.
+| ASTAR_IGNORE_TARGET                   | ignore blocked status of target cell
+| ASTAR_IGNORE_ALLIES                   | find paths through allies
+| ASTAR_IGNORE_ENEMIES                  | find paths through enemies
+| ASTAR_IGNORE_NEUTRALS                 | find paths through netrals
+| ASTAR_IGNORE_AI_DESTROYABLES          | find paths through destroyable objects (with a higher cost, though)
+| ASTAR_IGNORE_MOVE_COSTS               | ignore terrain move costs
+| ASTAR_IGNORE_INTERACT_THROUGH_EDGES   | this is used by find_path_for_hero - choose target should never (?) allow going through edges
+| ASTAR_IGNORE_MOBS                     | ASTAR_IGNORE_ALLIES & ASTAR_IGNORE_ENEMIES flags require a mob to be passed in to find_path(), this one works without a mob
+| ASTAR_IGNORE_THINGS                   |
+| ASTAR_IGNORE_HAZARDS                  |
+| ASTAR_BLOCK_UNEXPLORED                | treat squares that do not have CF_KNOWN flag set as blockers
+| ASTAR_REVERSE                         | return the path reversed
+| ASTAR_AVOID_OPPORTUNITY_ATTACKS       |
+| ASTAR_IGNORE_LAST_MOVE_COST           |
+| ASTAR_AVOID_DANGER                    | avoid cells marker with CF_DANGER
+
 # Move Flags
 -- flags for push_mob() and update_mob_movement()
 | move flag                     | description

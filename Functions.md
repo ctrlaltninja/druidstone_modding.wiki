@@ -1144,12 +1144,52 @@ See [get_attack_params()](Functions#get_attack_paramsmob-item_name).
 ### unsummon_effect(mobs, duration, speed)
 
 # Paths
-### clamp_path(path, mob, block_flags)
+### clamp_path(path, mob, [block_flags])
+Clamps the *path* to maximum movement range of *mob* and returns the clamped path.
+
 ### dump_path(path)
-### find_path(map, x1, y1, x2, y2, size, target_size, flags, block_flags, ignore_mob, preferred_edge, mob, max_path_length)
-### find_path_for_hero(mob, target, block_flags, target_x, target_y, astar_flags)
-### find_path_for_mob(mob, target_x, target_y, target_size, flags, ignore_mob, preferred_edge, max_path_length)
+### find_path(map, x1, y1, x2, y2, [size], [target_size], [astar_flags], [block_flags], [ignore_mob], [preferred_edge], [mob], [max_path_length])
+Finds a path between map squares *x1,y1* and *x2,y2*. This is the "low level" path finding function.
+
+| param                 | type      | description
+|-----------------------|-----------|------------
+| map                   | map       |
+| x1                    | number    |
+| y1                    | number    |
+| x2                    | number    |
+| y2                    | number    |
+| size                  | number    | the size of the mob that needs to squeezed through the path
+| target_size           | number    | the size of the target with pivot at *x2,y2*
+| astar_flags           | number    | see [A* flags](Flags#A-Flags)
+| block_flags           | number    | see blocking related flags from [object flags](Flags#Object-Flags)
+| ignore_mob            | mob       | ignore this mob during the path find
+| preferred_edge        | number    | direction that defines the edge preference, used for selecting between different equal length paths with mouse. Optional.
+| mob                   | mob       | the mob that is moving. Optional, but must be specified when using ASTAR_IGNORE_ALLIES, *NEUTRAL, *ENEMIES flags.
+| max_path_length       | number    | the maximum move cost to follow
+
+Returns a number when ASTAR_DISTANCE (total number of steps; **not move cost!**) is set on; otherwise a an array-like table, where each index
+contains the *x* and *y* coordinates and the table itself the total move cost of the path:
+```lua
+local path = find_path(...)
+local total_move_cost = path.move_cost
+for i=1,#path do
+    local node = path[i]
+    local x, y = node.x, node.y
+    -- do something with x and y
+end
+```
+
+### find_path_for_mob(mob, target_x, target_y, target_size, astar_flags, ignore_mob, preferred_edge, max_path_length)
+A convenience function for finding paths for mobs.
+
 ### follow_path(mob, path, adjacent_mode)
+Makes a mob walk along a path. This is rather low-level, but it might be useful in some rare cases in cinematics.
+
+Prefer ai_follow_path() over this when implementing AI for AI controlled mobs, and move_to* functions when
+implementing cinematics.
+
+Returns *true* if the mob was able to follow the path through; otherwise *false*.
+
 ### is_path_blocked(path, mob)
 
 # AI
