@@ -20,39 +20,26 @@ Each mod should have a few standard files:
 
 The "Create New Mod" command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the tutorial videos (TODO: link to Juho's videos) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.
 
-## Create a new site on the world map
-
-To complete the mod you need to add the level somewhere on the world map so that it can be played without the editor. Because multiple mods may add new missions and sites to the world map, it's not possible to edit the world map directly without conflicts. Therefore, adding new sites and making alterations to the world map need to be handled with a piece of Lua script.
-
-To add a new site do the following:
-
-1. Locate the world_map.level which is included in the official Druidstone asset pack and open it up in the editor by selecting "Open" from the File menu.
-
-2. The sites are regular interactive objects on the world map. Place a new object, such as "map_egg" or "map_cave_entrance" to the world map. Hold down Ctrl for precise positioning. You probably want to use "Stick to Ground" or "Raycast Height" options so that the site is placed exactly on the ground.
-
-3. After placing the site. Right-click on it and select "Copy Site to Clipboard" from the context menu. This will generate a piece of Lua script with the site's world position, rotation and scaling. The script will be copied to the clipboard.
-
-4. Open up your mod's mod_main.lua file and paste the script there. The script adds a custom "on_enter_world_map" global hook, which spawns the site after the world map has been loaded by the game. In the hook you can also do other alterations to the world map.
-
-5. Edit the site's name ui_name fields in mod_main.lua to your liking. The site's name should match with the site name in the mission definition, so that the game knows which sites each mission is linked to.
-
-Remember to save you mod_main.lua file after doing the changes.
-
 ## Testing the level in game
 
-To test the level in game, you should prepare a savegame which continues the game from the world map. Using this save you can always come back to the world map to test mods. The site you added in the previous step should now be visible in the world map. If not, restart the game, which will force reloading all mods. If you get any errors check your mod_main.lua for errors. Click on the site and the mission you just created should listed and available for playing.
+To test the level in game, you should prepare a savegame which continues the game from the world map. Using this save you can always come back to the world map to test mods. By default a newly created mod will add a new site to the world map with a single mission. The new site should now be visible in the world map. If not, restart the game, which will force reloading all mods. If you get any errors check your mod_main.lua for errors. Click on the site and the mission you just created should listed and available for playing.
 
 This was a short introduction to modding Druidstone. With the Druidstone Editor and Lua scripting capabilities the possibilities are almost endless. Read the docs and join the discussions at the [Druidstone forums](https://forum.druidstone-game.com/) to get ideas what you can do.
 
-## Advanced: Making room for new sites
+## What can mods do?
 
-Having a hard time finding room for a new site? No worries! It's also possible to make other alterations to the world map. One common use case is to remove trees to make room for a new site. To do this you should add a code like this to your "on_enter_world_map" hook:
+Here are some ideas what can be done with mods:
 
-```
-local obj = find_obj_id(map, 11960)
-if obj then destroy(obj) end
-```
+* Create new missions
 
-This will destroy an object with the specific ID 11960, which happens to be an ancient oak near the Sanctuary. You can check the IDs by loading the world map into editor and selecting an object. The ID of the object is displayed in the Object properties view.
+* Create new and modified versions of monsters with custom abilities and AI
 
-**IMPORTANT:** it's absolutely necessary to check for the existence of the object before destroying it, as the same object may have been destroyed by another mod already! That's what the "if obj then" does in the script above.
+* New ability cards and items such as weapons, armor and accessories
+
+* Modify the world map
+
+* Modify and override any existing base-game assets
+
+* Tell your own stories by creating new scripted scenes with heroes and enemies moving around and talking
+
+* With over 1000 user-callable Lua functions available, the possibilities are almost endless!

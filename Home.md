@@ -30,9 +30,9 @@ And that's it, have fun modding!
 
 # User guides
 * [Creating Your First Mod](Creating-Your-First-Mod)
+* [Creating a New Site on the World Map](Creating-A-New-Site)
 * [Concepts](Concepts)
 * [Editor Keyboard Shortcuts](Editor-Keys)
-* TODO: Creating a level with a lever
 
 # Reference documents
 * [Object Definitions](Object-Definitions)
@@ -41,5 +41,6 @@ And that's it, have fun modding!
 * [Functions](Functions)
 * [File Formats](File-Formats)
 
-# TODO
-* vec and mat operations
+# Useful Resources
+
+* [Lua Language Reference](https://www.lua.org/manual/5.1/)
