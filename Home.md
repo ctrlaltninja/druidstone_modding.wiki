@@ -29,7 +29,7 @@ Thank you for reading, we hope these rules are sensible. And remember, you can a
 And that's it, have fun modding!
 
 # User guides
-* [Creating Your First Mod](CreatingYourFirstMod)
+* [Creating Your First Mod](Creating-Your-First-Mod)
 * [Concepts](Concepts)
 * [Editor Keyboard Shortcuts](Editor-Keys)
 * TODO: Creating a level with a lever
