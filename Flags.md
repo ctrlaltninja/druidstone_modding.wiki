@@ -133,6 +133,7 @@
 
 # Even More Target Flags
 Set through option.flags2 parameter of *choose_target* and *choose_multiple_targets*.
+
 | target flag 2                 | description                                   |
 |-------------------------------|-----------------------------------------------|
 | TARGET2_NO_MULTIPLE_MARKERS   | don't add markers in squares that already have markers
@@ -197,7 +198,8 @@ Set through option.flags2 parameter of *choose_target* and *choose_multiple_targ
 | ASTAR_AVOID_DANGER                    | avoid cells marker with CF_DANGER
 
 # Move Flags
--- flags for push_mob() and update_mob_movement()
+Flags for push_mob() and update_mob_movement() are:
+
 | move flag                     | description
 |-------------------------------|------------
 | MOVE_IGNORE_BLOCKING          | ignores all blocking when moving
@@ -254,7 +256,6 @@ Set through option.flags2 parameter of *choose_target* and *choose_multiple_targ
 | SPAWNER_NO_WAIT_SPAWNFX       | Don't block for the duration of the spawn FX.
 
 # Conditions
-TODO the location of this list is a bit awkward; what would be a better home for it?
 
 | Condition id      |
 |-------------------|
