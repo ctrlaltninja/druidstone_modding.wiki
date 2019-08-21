@@ -1,20 +1,26 @@
 This tutorial describes how to set up your first mod. You need the latest version of Druidstone with modding support (minimum version 1.1.8) and a text editor suitable for scripting such as [Notepad++](https://notepad-plus-plus.org/) or [Sublime Text](https://www.sublimetext.com/).
 
-Launch the Druidstone Editor by starting the game and selecting Mods from the main menu. This will bring up the Mod Manager where you can see all installed mods and where you can enable/disable mods. Click on the Launch Editor button at the bottom of the dialog.
+Launch the Druidstone Editor by starting the game and selecting **Mods** from the main menu. This will bring up the Mod Manager where you can see all installed mods and where you can enable/disable mods. Click on the **Launch Editor** button at the bottom of the dialog.
 
-To create your first mod, select "Create New Mod" from the Mods menu at the top of the screen. You will be asked to provide a name for your mod. Leave the "Create Empty Level" checked. Click on Create button and your first mod be set up for you.
+To create your first mod, select **Create New Mod** from the **Mods** menu at the top of the screen. You will be asked to provide a name for your mod. Leave the **Create Empty Level** checked. Click on **Create** button and your first mod be set up for you.
 
 The mods will be stored in Documents/Ctrl Alt Ninja/Druidstone/mods folder, where Documents is your Windows documents folder. Browse to the folder and you should see the mod you just created there.
 
 ## Making a new level
 
-The "Create New Mod" command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the [tutorial videos](https://www.youtube.com/playlist?list=PLY5OZPsccbrWooeM8sHzo17TM79FJhJu1) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.
+The **Create New Mod** command that you used to set up the mod has also created a level for you, so you may start working on it right away. You should take a look at the [tutorial videos](https://www.youtube.com/playlist?list=PLY5OZPsccbrWooeM8sHzo17TM79FJhJu1) to familiarize yourself with the UI of the editor. Try placing some assets to the level by selecting an asset in the Asset Browser and clicking on the map. After you are satisfied press F7 to play the level in the preview mode. You can come back to the editor anytime by pressing ESC.
 
 ## Testing the level in game
 
 To test the level in game, you should prepare a savegame which continues the game from the world map. Using this save you can always come back to the world map to test mods. By default a newly created mod will add a new site to the world map with a single mission. The new site should now be visible in the world map. If not, restart the game, which will force reloading all mods. If you get any errors check your mod_main.lua for errors. Click on the site and the mission you just created should listed and available for playing.
 
 This was a short introduction to modding Druidstone. With the Druidstone Editor and Lua scripting capabilities the possibilities are almost endless. Read the docs and join the discussions at the [Druidstone forums](https://forum.druidstone-game.com/) to get ideas what you can do.
+
+## Publishing your mod on the Steam Workshop
+
+If you want to publish your mod on Steam Workshop, use the **Publish to Workshop...** option from the **Mods** menu and fill in the information to show on the Steam Workshop page.
+
+Changes to your mod can be published with the same menu option. *This option is available only on the Steam version of the game.*
 
 ## What can mods do?
 
