@@ -917,9 +917,42 @@ Make *mob* pull out the weapons with an animation. Works properly only for main 
 ### dump_inventory(inventory)
 ### get_inventory(inventory, item_name)
 ### get_inventory_raw(inventory, item_name)
+### get_merchant_inventory()
+Returns an array containing the items in the merchant's inventory. The structure is as 
+```lua
+{
+  {
+    count = 1,
+    item_name = "spear"
+  },
+  {
+    count = 1,
+    item_name = "axe"
+  }
+}
+```
+
+### get_party_inventory()
+Returns an array containing the items in the party's shared inventory. The structure is as follows:
+```lua
+{
+  {
+    count = 1,
+    item_name = "2h_axe"
+  },
+  {
+    count = 1,
+    item_name = "2h_hammer"
+  }
+}
+```
+
 ### has_inventory(inventory, item_name)
 ### remove_inventory(inventory, item_name, count, remove_when_depleted)
 ### set_inventory(inventory, item_name, count, remove_when_depleted, insert_front)
+### set_new_arrival(item_name, value)
+For showing/disabling new arrival indicator on cards in merchant dialog, value should be true or false.
+
 ### sort_inventory(inventory)
 ### spend_inventory(inventory, item_name, count, remove_when_depleted)
 
@@ -1186,8 +1219,7 @@ A convenience function for finding paths for mobs.
 ### follow_path(mob, path, adjacent_mode)
 Makes a mob walk along a path. This is rather low-level, but it might be useful in some rare cases in cinematics.
 
-Prefer ai_follow_path() over this when implementing AI for AI controlled mobs, and move_to* functions when
-implementing cinematics.
+Prefer ai_follow_path() over this when implementing AI for AI controlled mobs, and move_to* functions when implementing cinematics.
 
 Returns *true* if the mob was able to follow the path through; otherwise *false*.
 
@@ -1273,10 +1305,22 @@ Returns *true* if the mob was able to follow the path through; otherwise *false*
 ### get_enabled_hero_count()
 ### get_persistent_hero_state(name)
 ### get_game_flag(flag)
-### set_game_flag(flag)
+### get_registry(key)
+Retrieves a value from the persistent hashmap using the unique key. Returns *nil* if not defined.
+
+See also set_registry.
+
 ### get_story_event(flag)
 ### get_total_ability_uses(hero_state, ability_name, add_power_bonuses)
 ### get_xp_for_next_level(current_level)
+### set_game_flag(flag)
+### set_registry(key)
+Stores a value to a persistent hashmap. Useful for storing mod specific state to savegames.
+
+| parameter             | type      | description                |
+|-----------------------|-----------|----------------------------|
+| key                   | string    | a unique key for the value |
+| value                 | nil, number, string, boolean or table | cyclic tables not supported! |
 
 # Campaign
 ### def_mission(def)
