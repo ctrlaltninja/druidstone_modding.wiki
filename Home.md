@@ -42,6 +42,14 @@ And that's it, have fun modding!
 * [Functions](Functions)
 * [File Formats](File-Formats)
 
+# Examples
+
+* Thok's Challenge
+    - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1839318028)
+    - [Source files](https://github.com/ctrlaltninja/gauntlet_glade)
+* Test Mod
+    - [Source files](https://github.com/ctrlaltninja/testmod)
+
 # Useful Resources
 
 * [Official Druidstone Video Tutorials](https://www.youtube.com/playlist?list=PLY5OZPsccbrWooeM8sHzo17TM79FJhJu1)
